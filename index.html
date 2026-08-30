@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>علوم نهم | یادگیری تعاملی علوم تجربی پایه نهم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf5ea; --bg-alt:#f1e8d6; --panel:#ffffff; --panel-2:#fbf8f2;
+  --copper:#b5652f; --copper-soft:#f0dcc3; --copper-deep:#8f4e22;
+  --teal:#2f8f80; --teal-soft:#d9ece7;
+  --gold:#a97a1f; --gold-soft:#f4e3b8;
+  --iron:#586273; --iron-soft:#e3e6ea;
+  --red:#a13d3d; --red-soft:#f8e2e2;
+  --ink:#332c22; --ink-dim:#79705f; --line:rgba(51,44,34,0.12);
+  --shadow:0 10px 30px rgba(51,44,34,0.07);
+  --radius:16px;
+}
+[data-theme="dark"]{
+  --bg:#17130f; --bg-alt:#1e1912; --panel:#241e17; --panel-2:#2a2319;
+  --copper:#e08a4c; --copper-soft:#4a3320; --copper-deep:#f0a86a;
+  --teal:#5cc4b3; --teal-soft:#1d3c37;
+  --gold:#d9ac54; --gold-soft:#3d3018;
+  --iron:#9aa4b5; --iron-soft:#2c3138;
+  --red:#e08a8a; --red-soft:#3d2323;
+  --ink:#f1e9db; --ink-dim:#b3a793; --line:rgba(241,233,219,0.12);
+  --shadow:0 10px 30px rgba(0,0,0,0.35);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Vazirmatn',sans-serif; background:var(--bg); color:var(--ink); line-height:1.9; transition:background .3s,color .3s;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+::selection{background:var(--copper-soft); color:var(--copper-deep);}
+@media(prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important;}}
+
+/* ---------------- HEADER ---------------- */
+header#topbar{
+  position:sticky; top:0; z-index:300; background:var(--panel); border-bottom:1px solid var(--line);
+  padding:12px 5vw; display:flex; align-items:center; gap:18px; flex-wrap:wrap; box-shadow:var(--shadow);
+}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; color:var(--copper-deep); cursor:pointer;}
+.brand .dot{width:10px; height:10px; border-radius:50%; background:var(--copper);}
+nav.mainnav{display:flex; gap:4px; flex-wrap:wrap;}
+nav.mainnav button{background:transparent; border:none; color:var(--ink-dim); font-size:13.5px; padding:8px 14px; border-radius:20px; transition:.2s; font-weight:600;}
+nav.mainnav button:hover,nav.mainnav button.active{background:var(--copper-soft); color:var(--copper-deep);}
+.topbar-right{margin-inline-start:auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+#searchBox{position:relative;}
+#searchInput{background:var(--bg-alt); border:1.5px solid var(--line); border-radius:20px; padding:8px 16px; font-family:'Vazirmatn'; font-size:13px; color:var(--ink); width:190px; transition:.2s;}
+#searchInput:focus{outline:none; border-color:var(--gold); width:230px;}
+#searchResults{position:absolute; top:110%; left:0; width:280px; background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); max-height:320px; overflow:auto; display:none; z-index:400;}
+#searchResults.show{display:block;}
+#searchResults .sr-item{padding:10px 14px; border-bottom:1px solid var(--line); font-size:13px; cursor:pointer;}
+#searchResults .sr-item:hover{background:var(--bg-alt);}
+#searchResults .sr-item small{display:block; color:var(--ink-dim); font-size:11px; margin-top:2px;}
+.iconbtn{background:var(--bg-alt); border:1.5px solid var(--line); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; transition:.2s;}
+.iconbtn:hover{border-color:var(--gold);}
+#levelChip{display:flex; align-items:center; gap:8px; background:var(--gold-soft); border:1px solid var(--gold); border-radius:20px; padding:6px 14px; font-size:12.5px; font-weight:700; color:var(--copper-deep);}
+
+/* breadcrumb */
+#crumbbar{padding:14px 5vw; font-size:13px; color:var(--ink-dim); display:flex; align-items:center; gap:8px; flex-wrap:wrap; border-bottom:1px solid var(--line); background:var(--bg-alt);}
+#crumbbar b{color:var(--ink); cursor:pointer;}
+#crumbbar span.sep{opacity:.5;}
+
+main{min-height:60vh;}
+.wrap{padding:50px 5vw; max-width:1180px; margin:0 auto;}
+
+/* ---------------- HOME / HERO ---------------- */
+#hero{text-align:center; padding:90px 5vw 70px; background:radial-gradient(ellipse at 50% 20%, rgba(181,101,47,0.10), transparent 60%), radial-gradient(ellipse at 80% 80%, rgba(47,143,128,0.10), transparent 55%);}
+#hero .tag{font-family:'IBM Plex Mono'; color:var(--gold); letter-spacing:3px; font-size:13px; margin-bottom:20px;}
+#hero h1{font-size:clamp(30px,5vw,52px); font-weight:900; color:var(--copper-deep); line-height:1.35; margin-bottom:16px;}
+#hero p{color:var(--ink-dim); font-size:17px; max-width:560px; margin:0 auto 34px;}
+.btn{display:inline-flex; align-items:center; gap:8px; background:var(--copper); color:#fff; font-weight:700; padding:14px 30px; border-radius:40px; border:none; font-size:15px; transition:transform .2s,background .2s;}
+.btn:hover{transform:translateY(-3px); background:var(--copper-deep);}
+.btn.ghost{background:transparent; border:1.5px solid var(--line); color:var(--ink);}
+.btn.small{padding:9px 18px; font-size:13px;}
+
+.statsrow{display:flex; gap:28px; justify-content:center; margin-top:44px; flex-wrap:wrap;}
+.statbox{text-align:center;}
+.statbox .n{font-family:'IBM Plex Mono'; font-size:26px; font-weight:700; color:var(--teal);}
+.statbox .l{font-size:12px; color:var(--ink-dim);}
+
+h2.sectitle{font-size:clamp(22px,3vw,30px); font-weight:800; margin-bottom:8px;}
+p.secsub{color:var(--ink-dim); font-size:14.5px; margin-bottom:28px;}
+
+/* chapter cards grid */
+.chgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px;}
+.chcard{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); transition:.25s; display:flex; flex-direction:column; gap:10px;}
+.chcard:hover{transform:translateY(-4px);}
+.chcard.soon{opacity:.55;}
+.chcard .ch-top{display:flex; align-items:center; gap:12px;}
+.chcard .ch-icon{font-size:26px; width:50px; height:50px; background:var(--copper-soft); border-radius:12px; display:flex; align-items:center; justify-content:center;}
+.chcard .ch-num{font-family:'IBM Plex Mono'; font-size:11px; color:var(--ink-dim);}
+.chcard .ch-title{font-weight:700; font-size:15.5px;}
+.chcard p{color:var(--ink-dim); font-size:13px; flex:1;}
+.progbar{height:7px; border-radius:10px; background:var(--bg-alt); overflow:hidden;}
+.progbar > div{height:100%; background:linear-gradient(90deg,var(--copper),var(--gold)); border-radius:10px; transition:width .4s;}
+.progtext{font-size:11px; color:var(--ink-dim); font-family:'IBM Plex Mono';}
+.badgepill{font-size:10.5px; background:var(--teal-soft); color:var(--teal); padding:3px 10px; border-radius:20px; width:fit-content; font-weight:700;}
+.badgepill.soon{background:var(--iron-soft); color:var(--iron);}
+
+/* levels section */
+.levelgrid{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
+.levelcard{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 20px; text-align:center; box-shadow:var(--shadow); min-width:130px;}
+.levelcard .lv-emoji{font-size:24px;}
+.levelcard .lv-name{font-weight:700; font-size:13px; margin-top:6px;}
+.levelcard .lv-pt{font-size:11px; color:var(--ink-dim); font-family:'IBM Plex Mono';}
+.levelcard.current{border-color:var(--gold); background:var(--gold-soft);}
+
+/* ---------------- CHAPTER PAGE ---------------- */
+.chhead{display:flex; align-items:center; gap:16px; margin-bottom:10px; flex-wrap:wrap;}
+.chhead .ch-icon-lg{font-size:34px; width:64px; height:64px; background:var(--copper-soft); border-radius:16px; display:flex; align-items:center; justify-content:center;}
+.chtabs{display:flex; gap:8px; margin:26px 0; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:14px;}
+.chtabs button{background:var(--panel); border:1.5px solid var(--line); padding:9px 18px; border-radius:24px; font-size:13.5px; font-weight:600; color:var(--ink-dim); transition:.2s;}
+.chtabs button.active{background:var(--teal); border-color:var(--teal); color:#fff;}
+
+/* lesson stepper */
+.lesson-nav{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;}
+.lesson-nav button{background:var(--panel); border:1.5px solid var(--line); padding:7px 14px; border-radius:18px; font-size:12.5px; color:var(--ink-dim); transition:.2s;}
+.lesson-nav button.active{background:var(--copper); border-color:var(--copper); color:#fff; font-weight:700;}
+.lesson-nav button.done::after{content:' ✓';}
+
+.lessonblock{max-width:820px;}
+.lblock{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px; margin-bottom:20px; box-shadow:var(--shadow);}
+.lblock .lb-title{display:flex; align-items:center; gap:10px; font-weight:800; font-size:15.5px; margin-bottom:14px; color:var(--copper-deep);}
+.lblock p{color:var(--ink); font-size:15px;}
+.lblock.startq{background:linear-gradient(160deg,var(--gold-soft),var(--panel)); border:1.5px dashed var(--gold);}
+.lblock.think .think-opts{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
+.think-opts button{text-align:right; padding:11px 16px; border-radius:10px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); font-size:14px; transition:.2s;}
+.think-opts button:hover{border-color:var(--gold);}
+.think-opts button.correct{border-color:var(--teal); background:var(--teal-soft); color:var(--teal); font-weight:700;}
+.think-opts button.wrong{border-color:var(--red); background:var(--red-soft); color:var(--red);}
+.think-explain{display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--gold); color:var(--ink-dim); font-size:14px;}
+.think-explain.show{display:block;}
+.lblock.concept .sci{margin-top:14px; padding-top:14px; border-top:1px solid var(--line); font-size:14px; color:var(--ink-dim);}
+.lblock.concept .sci b.tagline{color:var(--teal); font-family:'IBM Plex Mono'; font-size:12px; display:block; margin-bottom:6px;}
+.lblock.experiment{background:var(--teal-soft);}
+.lblock.challenge{background:linear-gradient(160deg,var(--gold-soft),var(--panel)); border:1.5px dashed var(--gold);}
+.cbtn{background:transparent; border:1.5px solid var(--gold); color:var(--gold); padding:8px 18px; border-radius:24px; font-size:13px; font-weight:700; transition:.2s;}
+.cbtn:hover{background:var(--gold); color:#fff;}
+.cans{display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--gold); color:var(--ink-dim); font-size:14px;}
+.cans.show{display:block;}
+
+.lesson-footer-nav{display:flex; justify-content:space-between; max-width:820px; margin-top:10px;}
+
+/* common mistakes */
+.mistake{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 22px; margin-bottom:14px; max-width:820px; box-shadow:var(--shadow);}
+.mistake .wrong-line{color:var(--red); font-weight:700; font-size:14px; margin-bottom:6px;}
+.mistake .right-line{color:var(--teal); font-weight:700; font-size:14px;}
+
+/* mindmap */
+.mindmap{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; max-width:900px; margin:0 auto;}
+.mm-center{background:var(--copper); color:#fff; font-weight:800; padding:16px 26px; border-radius:20px; font-size:15px; width:100%; text-align:center; margin-bottom:10px;}
+.mm-node{background:var(--panel); border:1.5px solid var(--teal); color:var(--teal); padding:10px 18px; border-radius:20px; font-size:13px; font-weight:700; box-shadow:var(--shadow);}
+
+/* quick review */
+.reviewgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; max-width:960px;}
+.reviewcard{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; box-shadow:var(--shadow);}
+.reviewcard b{color:var(--copper-deep); display:block; margin-bottom:6px; font-size:13.5px;}
+.reviewcard span{color:var(--ink-dim); font-size:13px;}
+
+/* quiz */
+.qcard{max-width:780px; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px 26px; margin-bottom:18px; box-shadow:var(--shadow);}
+.qcard .qtype{font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--gold); margin-bottom:8px;}
+.qcard p.q{font-weight:700; margin-bottom:14px; font-size:15.5px;}
+.opts{display:flex; flex-direction:column; gap:9px;}
+.opt{text-align:right; padding:11px 16px; border-radius:10px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); font-size:14px; transition:.2s;}
+.opt:hover{border-color:var(--gold);}
+.opt.correct{border-color:var(--teal); background:var(--teal-soft); color:var(--teal); font-weight:700;}
+.opt.wrong{border-color:var(--red); background:var(--red-soft); color:var(--red);}
+.opt.disabled{pointer-events:none;}
+.qexplain{display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); color:var(--ink-dim); font-size:13.5px;}
+.qexplain.show{display:block;}
+.fillinput{padding:11px 16px; border-radius:10px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); font-size:14px; width:100%; font-family:'Vazirmatn';}
+.qsubmit{margin-top:10px; background:var(--copper); color:#fff; border:none; padding:9px 20px; border-radius:20px; font-size:13px; font-weight:700;}
+
+.resultdash{max-width:600px; margin:0 auto; text-align:center; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:40px 30px; box-shadow:var(--shadow);}
+.resultdash .bigscore{font-family:'IBM Plex Mono'; font-size:44px; font-weight:800; color:var(--copper-deep);}
+.resultdash .msg{margin:14px 0 24px; font-size:15px; color:var(--ink-dim);}
+.resultrow{display:flex; justify-content:space-around; margin:20px 0;}
+.resultrow .rbox{text-align:center;}
+.resultrow .rbox .rn{font-family:'IBM Plex Mono'; font-weight:700; font-size:20px;}
+.resultrow .rbox .rl{font-size:11px; color:var(--ink-dim);}
+
+/* testme / examall setup */
+.setupcard{max-width:560px; margin:0 auto; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:34px; box-shadow:var(--shadow); text-align:center;}
+.selectrow{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:18px 0;}
+.selectrow button{background:var(--bg-alt); border:1.5px solid var(--line); padding:10px 18px; border-radius:20px; font-size:13px; color:var(--ink);}
+.selectrow button.active{background:var(--teal); border-color:var(--teal); color:#fff; font-weight:700;}
+
+footer{padding:40px; text-align:center; color:var(--ink-dim); font-size:12.5px; border-top:1px solid var(--line); margin-top:40px;}
+@media(max-width:700px){ nav.mainnav{display:none;} #searchInput{width:120px;} }
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand" onclick="nav('home')"><span class="dot"></span> علوم نهم</div>
+  <nav class="mainnav" id="mainnav">
+    <button onclick="nav('home')" data-r="home">خانه</button>
+    <button onclick="nav('chapters')" data-r="chapters">فصل‌ها</button>
+    <button onclick="nav('testme')" data-r="testme">از من امتحان بگیر</button>
+    <button onclick="nav('examall')" data-r="examall">آزمون جامع</button>
+    <button onclick="nav('progress')" data-r="progress">پیشرفت من</button>
+  </nav>
+  <div class="topbar-right">
+    <div id="searchBox">
+      <input id="searchInput" placeholder="جست‌وجو... مثلاً «فشار»" oninput="doSearch(this.value)">
+      <div id="searchResults"></div>
+    </div>
+    <div id="levelChip">🌱 <span id="levelName">تازه‌کار</span> · <span id="levelPts">۰</span> امتیاز</div>
+    <button class="iconbtn" onclick="toggleTheme()" title="حالت تاریک/روشن">🌓</button>
+  </div>
+</header>
+
+<div id="crumbbar"></div>
+<main id="app"></main>
+
+<footer>ساخته‌شده برای دانش‌آموزانِ علوم تجربی پایه نهم · محتوا بر اساس کتابِ درسیِ آموزش‌وپرورشِ ایران</footer>
+
+<script>
+/* ======================================================================
+   DATA LAYER — every chapter/lesson/quiz lives here. To add a chapter,
+   push a new object into CHAPTERS with the same shape (status:'soon' for
+   a placeholder, or fully filled like chapters 1-3 for a live chapter).
+   ====================================================================== */
+const CHAPTERS = [
+{
+  id:1, icon:'🧪', title:'مواد و نقش آن‌ها در زندگی', status:'ready',
+  blurb:'از عنصرهای بدن خودت تا فلزهای تاریخ‌ساز و بسپارهای اطرافت.',
+  goals:['فرق عنصر، ترکیب و مخلوط را بشناسی','بفهمی چرا فلزها یک‌جور واکنش نمی‌دهند','مدل اتمی بور را بخوانی','فلز، نافلز و شبه‌فلز را از هم تشخیص بدهی','بسپارهای طبیعی و مصنوعی را بشناسی'],
+  hook:'چرا نمکِ خوراکی وقتی در آب حل می‌شود دیگر دیده نمی‌شود ولی هنوز مزه‌اش را حس می‌کنی؟',
+  lessons:[
+    {id:'l1', title:'دنیای مواد و هوا',
+      startQ:'چرا وقتی نمک را در آب حل می‌کنی، دیگر نمی‌توانی آن را با چشم ببینی، ولی هنوز مزه‌اش را حس می‌کنی؟',
+      think:{q:'به‌نظرت وقتی نمک در آب حل می‌شود، چه اتفاقی برایش می‌افتد؟', opts:['نمک کاملاً از بین می‌رود و نابود می‌شود','نمک به ذرات بسیار ریزی تبدیل می‌شود که در سراسر آب پخش می‌شوند','آب، نمک را می‌خورد و آن را هضم می‌کند'], correct:1,
+       explain:'نمک در آب حل می‌شود، یعنی به یون‌های بسیار ریز تجزیه و در سراسرِ آب پخش می‌شود؛ برای همین دیگر با چشم دیده نمی‌شود، اما همچنان وجود دارد و مزه‌اش را حس می‌کنی. این محلول یک مخلوطِ همگن است.'},
+      simple:'هر چیزی که دور و برت هست، یا «ماده‌ی خالص» است یا «مخلوط». ماده‌ی خالص خودش یا «عنصر» است (فقط از یک نوع اتم) یا «ترکیب» (از چند نوع اتمِ متفاوت). مخلوط هم یا «همگن» است (مثل آب‌نمک) یا «ناهمگن» (مثل سالاد).',
+      scientific:'ترکیب‌ها از ذره‌های ریزتری ساخته شده‌اند: یا «یون» (مثل نمکِ خوراکی) یا «مولکول» (مثل شکر). هوا هم یک مخلوطِ گازیِ همگن است که عمدتاً از نیتروژن (N₂) و اکسیژن (O₂) و مقداری آرگون و کربن‌دی‌اکسید تشکیل شده. در لایه‌های بالای جو، گازِ اوزون (O₃) مانندِ یک سپر از رسیدنِ پرتوهای فرابنفشِ خطرناک به زمین جلوگیری می‌کند.',
+      real:'هوایی که همین الان نفس می‌کشی یک مخلوطِ همگن است — همه‌جای آن یک نسبت از گازها را داری. برعکس، وقتی روغن و آب را با هم مخلوط می‌کنی، این دو باهم قاطی نمی‌شوند و یک مخلوطِ ناهمگن می‌سازند.',
+      know:'مواد معمولاً در طبیعت به‌شکلِ کاملاً خالص یافت نمی‌شوند — حتی تکه‌سنگی که رگه‌های طلا دارد، مخلوطی از طلا و مواد دیگر است.',
+      tech:'ماهواره‌های پایشِ جوی زمین، غلظتِ گازهای هوا از جمله اوزون را به‌طورِ مداوم اندازه می‌گیرند و به دانشمندان کمک می‌کنند وضعیتِ لایه‌ی اوزون را دنبال کنند.',
+      exp:{type:'mental', text:'فرض کن یک لیوان آب داری. کمی نمک در آن می‌ریزی و هم می‌زنی، بعد کمی روغن هم اضافه می‌کنی. نمک ناپدید می‌شود ولی روغن روی سطحِ آب باقی می‌ماند و لایه‌ای جدا تشکیل می‌دهد. چرا نمک حل می‌شود ولی روغن نه؟'},
+      challenge:{q:'من از یون‌ها ساخته شده‌ام، در آب حل می‌شوم و طعمِ غذای تو را بهتر می‌کنم. من چه ماده‌ای هستم؟ و محلولِ حاصل همگن است یا ناهمگن؟', a:'من «نمکِ خوراکی» هستم؛ یک ترکیبِ یونی. وقتی در آب حل می‌شوم، یک محلولِ زلال و همگن به‌وجود می‌آید.'}
+    },
+    {id:'l2', title:'بدنِ تو و فلزهای تاریخ‌ساز',
+      startQ:'اگر بدنِ تو را مثلِ یک کارخانه‌ی شیمیایی در نظر بگیریم، بیشترین «مواد اولیه»‌اش چیست؟',
+      think:{q:'به‌نظرت کدام عنصر بیشترین سهم را در بدنِ انسان دارد؟', opts:['کلسیم','اکسیژن','آهن'], correct:1,
+       explain:'اکسیژن با حدودِ ۶۵٪ بیشترین سهم را در بدنِ انسان دارد، چون بخشِ زیادی از بدن از آب و مولکول‌های زیستیِ حاویِ اکسیژن ساخته شده است.'},
+      simple:'بدنِ انسان از عنصرهای گوناگونی ساخته شده: اکسیژن ۶۵٪، کربن ۱۸٪، هیدروژن ۱۰٪، نیتروژن ۳٪، کلسیم ۲٪ و سایرِ عناصر ۲٪. برخی عنصرهای کم‌سهم هم نقشِ حیاتی دارند: آهن در ساختنِ سلول‌های خون، سدیم و پتاسیم در فعالیتِ قلب و اعصاب، ید در تنظیمِ رشدِ بدن، و کلسیم در رشدِ استخوان.',
+      scientific:'اولین فلزی که انسان از سنگِ معدن استخراج کرد، مس بود؛ حدودِ ۸۰۰۰ سال پیش از میلاد، از ذوبِ سنگِ معدن در دمای بالا به‌دست می‌آمد. مس رسانای خوبِ برق و گرماست، در برابرِ خوردگی مقاوم است و مفتول می‌شود. دومین فلزِ کشف‌شده طلا بود که برخلافِ بسیاری از فلزها اصلاً با اکسیژن ترکیب نمی‌شود. آهن هم فلزی نسبتاً فراوان و حیاتی برای جانداران است، اما واکنش‌پذیریِ شیمیاییِ زیادی دارد و در هوای مرطوب سریع زنگ می‌زند.',
+      real:'ظروفِ مسیِ آشپزخانه، سیم‌کشیِ برقِ خانه، و زیورآلاتِ طلا — همه یادگارِ همان کشف‌های باستانی‌اند. مس همچنین در تهیه‌ی کاتِ کبود (سولفاتِ مس) و آلیاژهایی مثلِ برنز (مس+قلع) و برنج (مس+روی) به کار می‌رود.',
+      know:'طلا آن‌قدر با اکسیژن بی‌تفاوت است که زیورآلاتِ طلا حتی بعدِ هزاران سال هم براق باقی می‌مانند.',
+      tech:'مس امروز در سیم‌پیچِ موتورهای الکتریکیِ خودروهای برقی و در شارژرهای موبایل نقشِ کلیدی دارد — همان فلزی که هزاران سال پیش کشف شد.',
+      exp:{type:'mental', text:'فرض کن سه ظرف از جنسِ مس، طلا و آهن را چند روز در هوای مرطوبِ حیاطِ خانه رها می‌کنی. کدام‌یک زودتر تغییرِ ظاهر می‌دهد؟'},
+      challenge:{q:'اگر ظرفِ مسی، طلایی و آهنی را در هوای مرطوب رها کنیم، کدام‌یک زودتر تغییر می‌کند؟', a:'ظرفِ آهنی زودتر زنگ می‌زند چون واکنش‌پذیریِ شیمیاییِ زیادی دارد؛ مس کندتر تغییر می‌کند و طلا اصلاً واکنش نمی‌دهد.'}
+    },
+    {id:'l3', title:'مسابقه‌ی واکنش‌پذیری فلزها',
+      startQ:'چرا بعضی فلزها زود زنگ می‌زنند ولی بعضی دیگر سال‌ها سالم می‌مانند؟',
+      think:{q:'بینِ منیزیم، مس و طلا، کدام‌یک با اکسیژن هیچ واکنشی نمی‌دهد؟', opts:['منیزیم','مس','طلا'], correct:2,
+       explain:'طلا اصلاً با اکسیژن ترکیب نمی‌شود. ترتیبِ واکنش‌پذیری این سه فلز با اکسیژن: منیزیم (خیلی واکنش‌پذیر) > مس (کندتر) > طلا (بدونِ واکنش).'},
+      simple:'واکنش‌پذیریِ فلزها یکسان نیست. برخی مثلِ منیزیم به‌سرعت با اکسیژن می‌سوزند و نورِ خیره‌کننده تولید می‌کنند؛ برخی مثلِ مس آرام‌تر واکنش می‌دهند؛ و طلا اصلاً واکنش نمی‌دهد.',
+      scientific:'جایگاهِ فلز در جدولِ تناوبی، واکنش‌پذیری‌اش را مشخص می‌کند: در یک «گروه» (ستون)، با افزایشِ عددِ اتمی، واکنش‌پذیری بیشتر می‌شود (مثال: پتاسیم > سدیم > لیتیم). در یک «ردیف» (تناوب)، با افزایشِ عددِ اتمی، واکنش‌پذیری کمتر می‌شود (مثال: مس با عددِ اتمیِ بیشتر، دیرتر از آهن زنگ می‌زند). عنصرهای هم‌گروه چون آرایشِ الکترونیِ مدارِ آخرشان مشابه است، خواصِ نزدیکی هم دارند.',
+      real:'به همین دلیل، سیم‌کشیِ برق از مس ساخته می‌شود نه از فلزی که زود واکنش می‌دهد — پایداریِ مس در برابرِ اکسیژن آن را برای این کار مناسب می‌کند.',
+      know:'در یک آزمایشِ ساده با آهن، روی و منیزیم درونِ سه ظرف، منیزیم از روی و روی از آهن واکنش‌پذیرتر است.',
+      tech:'صنعتِ هوافضا از آلیاژهای فلزیِ مقاوم به خوردگی (مثلِ آلومینیومِ آندایز‌شده) در بدنه‌ی هواپیما استفاده می‌کند تا واکنشِ فلز با هوا به حداقل برسد.',
+      exp:{type:'mental', text:'فرض کن سه بشرِ آزمایشگاهی داری: یکی حاویِ آهن، یکی روی، یکی منیزیم، و هر سه در تماس با هوا هستند. رنگِ کدام بشر سریع‌تر تغییر می‌کند؟'},
+      challenge:{q:'اگر عنصرِ X در همان گروهِ سدیم باشد ولی پایین‌ترِ آن (عددِ اتمیِ بیشتر)، واکنش‌پذیریِ آن نسبت به سدیم چطور است؟', a:'بیشتر است، چون در یک گروه، با افزایشِ عددِ اتمی، واکنش‌پذیریِ فلز افزایش می‌یابد.'}
+    },
+    {id:'l4', title:'نقشه‌ی اتم‌ها و طبقه‌بندیِ عنصرها',
+      startQ:'چرا اکسیژن و گوگرد با اینکه تعدادِ الکترونِ متفاوتی دارند، رفتارِ شیمیاییِ شبیهی از خود نشان می‌دهند؟',
+      think:{q:'اکسیژن ۶ الکترون و گوگرد هم ۶ الکترون در مدارِ آخرشان دارند. این یعنی چه؟', opts:['هیچ ربطی به هم ندارند','در یک گروه‌اند و رفتارِ شیمیاییِ مشابهی دارند','باید حتماً هم‌عددِ اتمی باشند'], correct:1,
+       explain:'وقتی دو عنصر تعدادِ الکترونِ یکسانی در مدارِ آخر دارند، در یک «گروه» از جدولِ تناوبی قرار می‌گیرند و به همین دلیل رفتارِ شیمیاییِ نسبتاً مشابهی از خود نشان می‌دهند.'},
+      simple:'مدلِ اتمیِ بور نشان می‌دهد الکترون‌ها در مدارهای مختلف دورِ هسته می‌چرخند. تعدادِ الکترونِ مدارِ آخر، جایگاهِ عنصر در جدول و رفتارِ شیمیایی‌اش را تعیین می‌کند.',
+      scientific:'اکسیژن (عددِ اتمی ۸) آرایشِ ۲،۶ دارد و گوگرد (عددِ اتمی ۱۶) آرایشِ ۲،۸،۶ — هر دو ۶ الکترون در مدارِ آخر دارند، پس هم‌گروه‌اند. عنصرها بر اساسِ خواصشان به سه دسته تقسیم می‌شوند: فلز، نافلز و شبه‌فلز. نافلزها تمایل دارند الکترون به اشتراک بگذارند و پیوندِ کووالانسی بسازند؛ کربن ماده‌ی اصلیِ سازنده‌ی مولکول‌های زیستی است. شبه‌فلزها (مثلِ سیلیسیم) خواصی بینِ فلز و نافلز دارند و معمولاً نیمه‌رسانا هستند.',
+      real:'همین ویژگیِ نیمه‌رسانابودنِ سیلیسیم است که آن را به مهم‌ترین مادّه‌ی صنعتِ الکترونیک تبدیل کرده.',
+      know:'فلوئور و کلر با اینکه عناصرِ متفاوتی‌اند، هر دو یک الکترون در مدارِ آخر دارند و هر دو خاصیتِ میکروب‌کشی از خود نشان می‌دهند — دقیقاً به‌خاطرِ هم‌گروه‌بودن.',
+      tech:'سیلیسیم پایه‌ی تراشه‌های کامپیوتری، گوشی‌های هوشمند و پنل‌های خورشیدی است؛ کلِ صنعتِ نیمه‌هادی‌ها (چیپ‌سازی) بر پایه‌ی همین شبه‌فلز بنا شده.',
+      exp:{type:'mental', text:'فرض کن دو اتم داری که هر دو ۷ الکترون در مدارِ آخرشان دارند. چه پیش‌بینی‌ای درباره‌ی رفتارِ شیمیایی‌شان می‌توانی داشته باشی؟'},
+      challenge:{q:'من نه کاملاً فلزم نه کاملاً نافلز؛ در قلبِ هر تراشه‌ی کامپیوتری مرا پیدا می‌کنی و نیمه‌رسانا هستم. من کیستم؟', a:'سیلیسیم (Si)! یک شبه‌فلز که خواصش بینِ فلز و نافلز است.'}
+    },
+    {id:'l5', title:'نیتروژن و نافلزهای پرکاربرد',
+      startQ:'نیتروژن که بیشترین گازِ هواست، چطور به بدنِ یک گاو یا یک درخت می‌رسد؟',
+      think:{q:'آیا گیاهان می‌توانند نیتروژنِ گازیِ هوا (N₂) را مستقیم جذب کنند؟', opts:['بله، مستقیماً جذب می‌کنند','خیر، باید اول به موادِ دیگری تبدیل شود','فقط جانوران می‌توانند'], correct:1,
+       explain:'گیاهان نمی‌توانند نیتروژنِ گازیِ هوا را مستقیم جذب کنند. نیتروژن باید طیِ «چرخه‌ی نیتروژن» به موادِ آلیِ نیتروژن‌دار تبدیل شود تا وارد بدنِ گیاه شود.'},
+      simple:'نیتروژنِ هوا از طریقِ باکتری‌های خاک و فرآیندهای طبیعی، به موادِ آلی تبدیل و توسطِ گیاهان جذب می‌شود؛ گیاه‌خواران با خوردنِ گیاه، این نیتروژن را وارد بدنِ خود می‌کنند؛ با مرگ و پوسیدگی، دوباره به خاک و هوا برمی‌گردد.',
+      scientific:'چرخه‌ی نیتروژن: نیتروژنِ هوا جذبِ گیاه می‌شود و به پروتئین تبدیل می‌شود؛ گیاه‌خواران آن را می‌خورند؛ با مرگ، باکتری‌های خاک بدن را تجزیه و به آمونیاک تبدیل می‌کنند؛ آمونیاک یا به نیترات (مصرفِ دوباره‌ی گیاه) یا به نیتروژن (بازگشت به هوا) تبدیل می‌شود؛ صاعقه هم بخشی از نیتروژن را به اسیدِ نیتریک و سپس نیترات تبدیل می‌کند. کربن در مدادها (گرافیت)، فسفر در کبریت‌سازی، گوگرد (S₈) در تولیدِ اسیدِ سولفوریک و کلر در ترکیب‌های گوناگون کاربرد دارند.',
+      real:'کودهای شیمیاییِ کشاورزی از آمونیاک ساخته می‌شوند تا نیتروژنِ موردِ نیازِ گیاهان را سریع‌تر تأمین کنند.',
+      know:'اسیدِ سولفوریک در باتریِ سربیِ اتومبیل به‌عنوانِ الکترولیت هم استفاده می‌شود.',
+      tech:'صنعتِ کشاورزیِ مدرن به‌شدت به کودهای نیتروژن‌دار وابسته است؛ در کنارِ آن، زیست‌فناوری امروز دنبالِ باکتری‌های مهندسی‌شده‌ای‌ست که بتوانند نیتروژنِ هوا را کارآمدتر برای گیاهان قابل‌جذب کنند.',
+      exp:{type:'mental', text:'یک برگِ درخت را در نظر بگیر که روی زمین می‌پوسد، در برابرِ برگی که می‌سوزانیمش. کربن و نیتروژنِ هرکدام به کجا می‌رود؟'},
+      challenge:{q:'گیاهان نمی‌توانند نیتروژنِ هوا را مستقیم جذب کنند. پس نیتروژن چطور سرانجام به بدنِ یک گیاه‌خوار می‌رسد؟', a:'نیتروژنِ هوا ابتدا به موادِ آلیِ نیتروژن‌دار در گیاه تبدیل می‌شود؛ گیاه‌خوار با خوردنِ گیاه، این نیتروژن را وارد بدنِ خود می‌کند.'}
+    },
+    {id:'l6', title:'بسپارها: از طبیعت تا آزمایشگاه',
+      startQ:'چه چیزِ مشترکی بینِ یک لباسِ پشمی و یک بطریِ پلاستیکی وجود دارد؟',
+      think:{q:'کدامِ این‌ها یک بسپارِ طبیعی است؟', opts:['پلاستیک','پشم','تفلون'], correct:1,
+       explain:'پشم یک بسپارِ طبیعی است. پلاستیک و تفلون بسپارهای مصنوعی‌اند.'},
+      simple:'بسپار (پلیمر) مولکولِ بسیار درشتی است که از تجمعِ واحدهای کوچک‌تر به نامِ «مونومر» به وجود می‌آید. «پلی» یعنی زیاد و «مر» یعنی واحد.',
+      scientific:'بسپارهای طبیعی: پروتئین، پشم، ابریشم، پنبه، سلولز، گلیکوژن، نشاسته، هموگلوبین، روغنِ زیتون. بسپارهای مصنوعی: پلاستیک، تفلون، پی‌وی‌سی. کاربردِ بسپارهای مصنوعی: قطعاتِ خودرو، مصالحِ ساختمانی، بسته‌بندی، بطری. چالشِ پلاستیک‌ها: در محیطِ زیست به‌راحتی تجزیه نمی‌شوند و سوزاندنشان بخارِ سمی تولید می‌کند؛ به همین دلیل بازیافت اهمیت دارد.',
+      real:'لباسِ پشمی از یک بسپارِ طبیعی و بطریِ آبِ پلاستیکی از یک بسپارِ مصنوعی ساخته شده — هر دو زنجیره‌های بلندِ مولکولی‌اند، فقط منشأشان فرق دارد.',
+      know:'اصطلاحاتِ مشابهِ «مونومر»: دیمر (دو واحدی)، تریمر (سه واحدی)، تترامر (چهار واحدی).',
+      tech:'زیست‌فناوریِ امروز به‌دنبالِ ساختنِ بسپارهای زیست‌تخریب‌پذیر به‌جایِ پلاستیکِ معمولی است؛ چاپگرهای سه‌بعدی هم از بسپارهای مصنوعی مثلِ PLA و ABS برای ساختِ قطعات استفاده می‌کنند.',
+      exp:{type:'real', text:'اگر یک تکه پارچه‌ی پشمی و یک تکه پلاستیک در دسترس داری، هرکدام را کمی بکش. کدام‌یک راحت‌تر پاره می‌شود؟ این تفاوت به نوعِ زنجیره‌های مولکولی‌شان برمی‌گردد.'},
+      challenge:{q:'اگر «پلی» یعنی زیاد و «مر» یعنی واحد، به‌نظرت «مونومر» یعنی چه؟', a:'«واحدِ تکی»! مونومرها مولکول‌های کوچکی‌اند که با پیوستنِ تعدادِ زیادی از آن‌ها به هم، یک بسپار ساخته می‌شود.'}
+    }
+  ],
+  mistakes:[
+    {wrong:'عنصر و اتم یک چیز هستند.', right:'اتم کوچک‌ترین واحدِ سازنده‌ی ماده است؛ عنصر ماده‌ای‌ست که همه‌ی اتم‌هایش از یک نوع‌اند.'},
+    {wrong:'همه‌ی فلزها زود زنگ می‌زنند.', right:'واکنش‌پذیریِ فلزها متفاوت است؛ طلا اصلاً واکنش نمی‌دهد، آهن سریع زنگ می‌زند.'},
+    {wrong:'مخلوط یعنی حتماً ناهمگن (مثلِ سالاد).', right:'مخلوط می‌تواند همگن هم باشد، مثلِ هوا یا آبِ نمک.'},
+    {wrong:'بسپار فقط یعنی پلاستیک.', right:'خیلی از بسپارها طبیعی‌اند، مثلِ پروتئین، نشاسته و پشم.'},
+    {wrong:'شبه‌فلز یعنی مخلوطی از فلز و نافلز.', right:'شبه‌فلز عنصری‌ست با خواصِ بینابین، نه مخلوطِ دو ماده.'}
+  ],
+  mindnodes:['طبقه‌بندیِ مواد','هوا و اوزون','فلزهای تاریخی','واکنش‌پذیریِ فلزها','مدلِ اتمی','فلز/نافلز/شبه‌فلز','چرخه‌ی نیتروژن','بسپارها'],
+  review:[
+    {t:'عنصر', d:'موادی که فقط از یک نوع اتم ساخته شده‌اند (مثل مس، اکسیژن).'},
+    {t:'ترکیب', d:'مواد خالصی از چند نوع اتمِ متفاوت (آب، آمونیاک) — از یون یا مولکول ساخته می‌شوند.'},
+    {t:'واکنش‌پذیریِ فلزها', d:'در گروه ↑ (با افزایشِ عددِ اتمی بیشتر می‌شود) / در ردیف ↓ (کمتر می‌شود).'},
+    {t:'فلز، نافلز، شبه‌فلز', d:'سه دسته‌ی اصلیِ عنصرها بر اساسِ خواصشان.'},
+    {t:'بسپار', d:'مولکولِ درشت از پیوستنِ مونومرها؛ طبیعی (پشم، پروتئین) یا مصنوعی (پلاستیک).'}
+  ],
+  quiz:[
+    {type:'mcq', q:'اولین فلزی که از سنگ معدن استخراج و استفاده شد چه بود؟', opts:['مس','آهن','طلا'], correct:0, explain:'مس حدود ۸۰۰۰ سال پیش از میلاد کشف و استفاده شد.'},
+    {type:'tf', q:'طلا با اکسیژن هوا ترکیب می‌شود و اکسید می‌سازد.', opts:['درست','غلط'], correct:1, explain:'طلا برخلاف بسیاری از فلزها اصلاً با اکسیژن ترکیب نمی‌شود.'},
+    {type:'mcq', q:'در یک گروه (ستون) از جدول، با افزایشِ عددِ اتمی، واکنش‌پذیریِ فلز چه تغییری می‌کند؟', opts:['کاهش می‌یابد','تغییر نمی‌کند','افزایش می‌یابد'], correct:2, explain:'مثال: پتاسیم از سدیم و سدیم از لیتیم واکنش‌پذیرتر است.'},
+    {type:'fill', q:'کدام عنصر در ساختنِ سلول‌های خون (هموگلوبین) نقش دارد؟', answer:'آهن', explain:'آهن بخشِ کلیدیِ هموگلوبین است.'},
+    {type:'mcq', q:'چرا مس دیرتر از آهن زنگ می‌زند؟', opts:['چون عددِ اتمیِ بیشتری دارد و واکنش‌پذیریِ کمتری دارد','چون اصلاً فلز نیست','چون یک بسپار است'], correct:0, explain:'در یک ردیف، با افزایشِ عددِ اتمی، واکنش‌پذیریِ فلز کاهش می‌یابد.'},
+    {type:'mcq', q:'کدام گاز در لایه‌های بالاییِ جو، از رسیدنِ پرتوهای فرابنفش جلوگیری می‌کند؟', opts:['نیتروژن','اوزون','آرگون'], correct:1, explain:'اوزون (O₃) مانندِ یک سپر عمل می‌کند.'},
+    {type:'tf', q:'سیلیسیم یک فلز است.', opts:['درست','غلط'], correct:1, explain:'سیلیسیم یک شبه‌فلز است، نه فلز.'},
+    {type:'mcq', q:'بیشترین کاربردِ گوگرد در تولیدِ کدام ماده است؟', opts:['اسیدِ سولفوریک','آمونیاک','اسیدِ نیتریک'], correct:0, explain:'بیشترین مصرفِ گوگرد در تولیدِ اسیدِ سولفوریک است.'},
+    {type:'fill', q:'مونومرها با به‌هم‌پیوستن چه چیزی می‌سازند؟', answer:'بسپار', explain:'به بسپار هم می‌گویند پلیمر.'},
+    {type:'mcq', q:'کدام‌یک یک بسپارِ طبیعی است؟', opts:['پلاستیک','پشم','تفلون'], correct:1, explain:'پشم، پروتئین، نشاسته و سلولز از بسپارهای طبیعی‌اند.'}
+  ]
+},
+{
+  id:2, icon:'⚛️', title:'رفتار اتم‌ها با یکدیگر', status:'ready',
+  blurb:'چطور اتم‌ها با از دست‌دادن، گرفتن یا اشتراکِ الکترون به هم می‌پیوندند.',
+  goals:['قاعده‌ی اکتت را بفهمی','پیوندِ یونی و کووالانسی را از هم تشخیص بدهی','نقشِ آهن در خون را بدانی','قانونِ پایستگیِ جرم را توضیح بدهی','پلی‌اتیلن و کاربردِ ترکیب‌های شیمیایی را بشناسی'],
+  hook:'چرا یک فلزِ خطرناک (سدیم) و یک گازِ سمی (کلر) با هم یک ماده‌ی کاملاً بی‌خطر (نمک) می‌سازند؟',
+  lessons:[
+    {id:'l1', title:'ماده‌ی خالص و قاعده‌ی اکتت',
+      startQ:'چرا اتم‌ها اصلاً دوست دارند با هم پیوند بدهند؟',
+      think:{q:'اتم‌ها برای پایدارشدن، دوست دارند در مدارِ آخرشان چند الکترون داشته باشند؟', opts:['۲','۸','۱۶'], correct:1,
+       explain:'اتم‌ها تمایل دارند مانندِ گازهای نجیب، ۸ الکترون در مدارِ آخرشان داشته باشند — به این «قاعده‌ی اکتت» می‌گویند.'},
+      simple:'ماده‌ی خالص یا از یک نوع اتم ساخته شده (عنصر) یا از چند نوع اتمِ متفاوت (ترکیب). ترکیب‌ها از یون یا مولکول ساخته می‌شوند.',
+      scientific:'برای رسیدن به قاعده‌ی اکتت: فلزها الکترون از دست می‌دهند و به آرایشِ گازِ نجیبِ قبل از خود می‌رسند (کاتیون/یونِ مثبت می‌شوند)؛ نافلزها الکترون می‌گیرند و به آرایشِ گازِ نجیبِ بعد از خود می‌رسند (آنیون/یونِ منفی می‌شوند).',
+      real:'نمکِ خوراکی که سرِ سفره می‌بینی، دقیقاً حاصلِ همین تمایلِ اتم‌ها به رسیدن به قاعده‌ی اکتت است.',
+      know:'مواد در طبیعت به‌ندرت کاملاً خالص یافت می‌شوند — سنگی با رگه‌ی طلا، مخلوطی از طلا و مواد دیگر است.',
+      tech:'شیمیِ محاسباتی و هوش مصنوعی امروز برای طراحیِ داروهای جدید، از مدل‌سازیِ همین آرایش‌های الکترونی و پیوندهای مولکولی استفاده می‌کنند.',
+      exp:{type:'mental', text:'اتمِ سدیم یک الکترون از دست می‌دهد. فکر کن این یون چه بارِ الکتریکی‌ای پیدا می‌کند و اسمش چیست.'},
+      challenge:{q:'اتمِ سدیم یک الکترون از دست می‌دهد. بارِ یونِ حاصل چیست و آن را چه می‌نامند؟', a:'یونی با بارِ مثبتِ یک (Na⁺) به‌دست می‌آید که به آن کاتیون می‌گویند.'}
+    },
+    {id:'l2', title:'پیوندِ یونی: داستانِ نمکِ خوراکی',
+      startQ:'چطور یک فلزِ براق و یک گازِ زردِ سمی، با هم چیزی می‌سازند که هرروز می‌خوریمش؟',
+      think:{q:'وقتی سدیم با کلر واکنش می‌دهد، چه اتفاقی برای الکترون‌ها می‌افتد؟', opts:['الکترون‌ها به‌اشتراک گذاشته می‌شوند','یک الکترون از سدیم به کلر منتقل می‌شود','هیچ اتفاقی برای الکترون‌ها نمی‌افتد'], correct:1,
+       explain:'در پیوندِ یونی، الکترون منتقل می‌شود: سدیم یک الکترون از دست می‌دهد (Na⁺) و کلر همان را می‌گیرد (Cl⁻).'},
+      simple:'سدیم فلزِ براقی است که یک الکترون از دست می‌دهد و به Na⁺ تبدیل می‌شود. کلر گازِ زردِ سمی است که یک الکترون می‌گیرد و به Cl⁻ تبدیل می‌شود. جاذبه‌ی بینِ این دو یون را «پیوندِ یونی» می‌نامند.',
+      scientific:'ترکیبِ حاصل (NaCl) در مجموع از نظرِ بارِ الکتریکی خنثی است. ویژگی‌های ترکیب‌های یونی: یون‌های سازنده به‌شدت هم را جذب می‌کنند؛ شکننده‌اند؛ اغلب در آب حل می‌شوند.',
+      real:'همین نمکی که سرِ سفره می‌بینی، حاصلِ واکنشِ یک فلزِ خطرناک با یک گازِ سمی است — نمونه‌ای از اینکه محصولِ یک واکنشِ شیمیایی می‌تواند کاملاً متفاوت از موادِ اولیه‌اش باشد.',
+      know:'اگر فلزِ دیگری هم مثلِ سدیم فقط یک الکترون در مدارِ آخرش داشته باشد، احتمالاً رفتارِ مشابهی با کلر نشان می‌دهد.',
+      tech:'صنعتِ باتری‌سازیِ امروز (مثلِ باتری‌های یون-سدیم، جایگزینِ ارزان‌ترِ باتری‌های لیتیومی) دقیقاً بر پایه‌ی همین رفتارِ یونیِ سدیم بنا شده.',
+      exp:{type:'mental', text:'فرض کن یک فلزِ دیگر هم مثلِ سدیم فقط یک الکترون در مدارِ آخرش دارد. آیا انتظار داری با کلر رفتارِ مشابهی نشان دهد؟'},
+      challenge:{q:'چرا ترکیب‌های یونی مثلِ نمک، از نظرِ بارِ الکتریکی خنثی‌اند؟', a:'چون تعدادِ بارِ مثبتِ یون‌های فلزی با تعدادِ بارِ منفیِ یون‌های نافلزی برابر می‌شود.'}
+    },
+    {id:'l3', title:'پیوندِ کووالانسی و رسانایی محلول‌ها',
+      startQ:'چرا محلولِ نمک برق را رد می‌کند ولی محلولِ شکر نه؟',
+      think:{q:'در پیوندِ کووالانسی، اتم‌های نافلز چه‌کار می‌کنند؟', opts:['الکترون مبادله می‌کنند (انتقال کامل)','الکترون را به‌اشتراک می‌گذارند','هیچ الکترونی درگیر نمی‌شود'], correct:1,
+       explain:'در پیوندِ کووالانسی، اتم‌های نافلز الکترون‌های مدارِ آخر را به‌اشتراک می‌گذارند تا هر دو به قاعده‌ی اکتت برسند.'},
+      simple:'وقتی دو اتمِ نافلز کنارِ هم قرار می‌گیرند، الکترون‌ها را به‌اشتراک می‌گذارند نه اینکه منتقل کنند. مولکولِ آب (یک اکسیژن + دو هیدروژن) نمونه‌ی خوبی است.',
+      scientific:'هر نافلز تعدادِ مشخصی پیوند تشکیل می‌دهد: هیدروژن ۱، اکسیژن ۲، نیتروژن ۳، کربن ۴ پیوند. مولکولِ اکسیژن (O₂) با دو پیوند (پیوندِ دوگانه) به هم متصل است. محلولِ ترکیب‌های یونی (نمک) رسانای برق است چون یون‌های باردار آزادانه حرکت می‌کنند؛ محلولِ ترکیب‌های مولکولی (شکر) رسانا نیست چون ذره‌ی باردار ندارد.',
+      real:'به همین دلیل، حل‌شدنِ نمک در آبِ دریاچه‌ی ارومیه چگالیِ آب را بالا می‌برد و شناورماندن را آسان می‌کند؛ ولی شکرِ حل‌شده در چای چنین اثری ندارد.',
+      know:'کربن با توانِ تشکیلِ تا ۴ پیوندِ کووالانسی، می‌تواند زنجیره‌های بسیار پیچیده بسازد — پایه‌ی مولکول‌های زیستی.',
+      tech:'حسگرهای رسانایی در دستگاه‌های تصفیه‌ی آبِ خانگیِ امروزی، دقیقاً بر همین اصل کار می‌کنند: هرچه یونِ محلول بیشتر باشد، رسانایی بالاتر می‌رود.',
+      exp:{type:'real', text:'اگر امکانش هست (با احتیاط و با نظارتِ بزرگ‌تر) یک مدارِ ساده با باتری و لامپِ کوچک بساز و دو الکترود را در محلولِ نمک و بعد در محلولِ شکر قرار بده. کدام لامپ روشن می‌شود؟'},
+      challenge:{q:'چرا محلولِ نمک برق را از خودش عبور می‌دهد ولی محلولِ شکر نه؟', a:'چون نمک یک ترکیبِ یونی است و یون‌های بارداری در محلول آزادانه حرکت می‌کنند؛ شکر یک ترکیبِ مولکولی است و ذره‌ی باردار ندارد.'}
+    },
+    {id:'l4', title:'آهنِ خون و بلورها',
+      startQ:'چرا کمبودِ آهن باعثِ خستگی و کم‌شدنِ انرژی می‌شود؟',
+      think:{q:'یونِ آهن (Fe²⁺) در بدن دقیقاً چه‌کاری انجام می‌دهد؟', opts:['استخوان‌سازی می‌کند','اکسیژن را از شش‌ها به سلول‌ها می‌رساند','مو را رشد می‌دهد'], correct:1,
+       explain:'گلبولِ قرمز به‌خاطرِ داشتنِ یونِ آهن می‌تواند اکسیژن را از شش‌ها بگیرد و به سلول‌های بدن برساند.'},
+      simple:'گلبول‌های قرمزِ خون به‌خاطرِ داشتنِ یونِ آهن (Fe²⁺) می‌توانند اکسیژن را حمل کنند. آهنِ موردِ نیاز از گوشت، جگر و سویا تأمین می‌شود.',
+      scientific:'بلورها هم بخشِ دیگرِ این فصل‌اند: در آزمایشِ بلورسازی با نمک، کاتِ کبود و شکر، هر سه شکلِ هندسیِ منظمی می‌سازند اما در رنگ و شکل متفاوت‌اند (نمک بی‌رنگ و مکعبی، کاتِ کبود آبی و غیرِمکعبی).',
+      real:'وقتی پزشک برای کسی «کم‌خونیِ فقرِ آهن» تشخیص می‌دهد، دقیقاً به همین کمبودِ یونِ آهن در خون اشاره دارد.',
+      know:'بلورِ کاتِ کبود آن‌قدر منظم است که در آزمایشگاه‌های مدرسه هم به‌راحتی قابلِ رشد‌دادن است.',
+      tech:'پزشکیِ مدرن با یک آزمایشِ خونِ ساده، سطحِ آهنِ بدن را اندازه می‌گیرد و کمبود را با مکمل درمان می‌کند.',
+      exp:{type:'mental', text:'فرض کن رژیمِ غذاییِ فردی به‌مدتِ طولانی فاقدِ منابعِ آهن باشد. چه اتفاقی برای اکسیژن‌رسانیِ بدنش می‌افتد؟'},
+      challenge:{q:'چرا بدنِ ما بدونِ آهنِ کافی، اکسیژن‌رسانیِ درستی به سلول‌ها ندارد؟', a:'چون هموگلوبین برای ساخته‌شدن به یونِ آهن نیاز دارد؛ کمبودِ آهن توانِ گلبول‌های قرمز برای حملِ اکسیژن را کاهش می‌دهد.'}
+    },
+    {id:'l5', title:'قانونِ پایستگیِ جرم و پلی‌اتیلن',
+      startQ:'وقتی چوب می‌سوزد و خاکستر می‌شود، آیا واقعاً جرمی از بین رفته؟',
+      think:{q:'اگر ۲۸ گرم نیتروژن با ۶ گرم هیدروژن ترکیب شود، جرمِ آمونیاکِ تولیدشده چقدر است؟', opts:['۲۲ گرم','۳۴ گرم','۶ گرم'], correct:1,
+       explain:'طبقِ قانونِ پایستگیِ جرم، جرمِ فرآورده با مجموعِ جرمِ واکنش‌دهنده‌ها برابر است: ۲۸+۶=۳۴ گرم.'},
+      simple:'در هر واکنشِ شیمیایی، هیچ جرمی از بین نمی‌رود یا اضافه نمی‌شود؛ فقط شکلِ ماده عوض می‌شود. جرمِ چوب و اکسیژنِ مصرف‌شده برابرِ جرمِ خاکستر و گازهای خروجی است.',
+      scientific:'پلی‌اتیلن (پلی‌تن) هم فرآورده‌ای‌ست که از تغییرِ شیمیاییِ «اتن» به‌دست می‌آید؛ مولکول‌های کوچک (مونومر) به مولکول‌های بزرگ (پلیمر) تبدیل می‌شوند.',
+      real:'در صنایعِ شیمیایی، مهندسان از قانونِ پایستگیِ جرم برای محاسبه‌ی دقیقِ موادِ اولیه‌ی موردِ نیازِ کارخانه استفاده می‌کنند.',
+      know:'به همین دلیل، در آزمایش‌های شیمیایی، دانشمندان همیشه ظرفِ واکنش را می‌بندند تا هیچ گازی که بخشی از جرم است، فرار نکند.',
+      tech:'مهندسیِ شیمی و پتروشیمیِ مدرن، خطِ تولیدِ کارخانه‌ها را دقیقاً بر پایه‌ی همین قانون طراحی می‌کند تا هیچ ماده‌ای هدر نرود.',
+      exp:{type:'mental', text:'فرض کن یک ظرفِ کاملاً دربسته داری که در آن آهن زنگ می‌زند. اگر قبل و بعد از زنگ‌زدن ظرف را وزن کنی، وزنش تغییر می‌کند؟'},
+      challenge:{q:'اگر ۱۹٫۶ گرم سدیم با کلر واکنش دهد و مجموعِ جرمِ واکنش‌دهنده‌ها ۱۹٫۶ گرم باشد، جرمِ نمکِ تولیدشده چند گرم است؟', a:'۱۹٫۶ گرم! طبقِ قانونِ پایستگیِ جرم، جرمِ فرآورده با مجموعِ جرمِ واکنش‌دهنده‌ها برابر است.'}
+    },
+    {id:'l6', title:'ترکیب‌های شیمیایی در خدمتِ زندگی',
+      startQ:'رادیاتورِ خودرو در زمستان چطور یخ نمی‌زند؟',
+      think:{q:'کدام ترکیب به‌عنوانِ ضدیخِ رادیاتورِ خودرو استفاده می‌شود؟', opts:['اتیلن‌گلیکول','آبِ آهک','آمونیاک'], correct:0,
+       explain:'اتیلن‌گلیکول در رادیاتورِ خودرو ریخته می‌شود تا از یخ‌زدنِ آب در زمستان جلوگیری کند.'},
+      simple:'چهار ترکیبِ پرکاربرد: اتیلن‌گلیکول (ضدیخ)، آمونیاک (کود)، اتانول (ضدعفونی)، آبِ آهک (ضدعفونی و تُردکردنِ کدوحلوایی پیش از تهیه‌ی مربا).',
+      scientific:'هرکدام از این ترکیب‌ها بر اساسِ ویژگیِ شیمیایی‌شان برای کاری خاص انتخاب شده‌اند: اتیلن‌گلیکول نقطه‌ی انجمادِ پایینی دارد؛ آمونیاک منبعِ نیتروژنِ گیاه است؛ اتانول خاصیتِ ضدباکتری دارد.',
+      real:'دفعه‌ی بعد که مکانیک رادیاتورِ ماشین را «ضدیخ» می‌زند، یا پرستار دستش را با الکل ضدعفونی می‌کند، داری همین ترکیب‌های شیمیایی را در عمل می‌بینی.',
+      know:'آبِ آهک برای تُردکردنِ کدوحلوایی پیش از تهیه‌ی مربا هم به کار می‌رود — کاربردی که شاید در آشپزخانه دیده باشی.',
+      tech:'اتانول امروز پایه‌ی ژل‌های ضدعفونیِ دست هم هست که در دورانِ کروناـ گسترشِ زیادی پیدا کرد؛ آمونیاک هم در کودهای هوشمندِ کشاورزیِ دقیق استفاده می‌شود.',
+      exp:{type:'mental', text:'فرض کن دو لیوانِ آب داری، یکی خالص و دیگری با کمی اتیلن‌گلیکول. اگر هر دو را در فریزر بگذاری، کدام دیرتر یخ می‌زند؟'},
+      challenge:{q:'کدام‌یک از این چهار ترکیب مستقیماً به رشدِ گیاهانِ کشاورزی کمک می‌کند؟', a:'آمونیاک! به زمین‌های کشاورزی تزریق می‌شود تا گیاهان رشدِ بهتری داشته باشند.'}
+    }
+  ],
+  mistakes:[
+    {wrong:'در پیوندِ یونی الکترون‌ها به‌اشتراک گذاشته می‌شوند.', right:'در پیوندِ یونی الکترون منتقل می‌شود؛ اشتراک مخصوصِ پیوندِ کووالانسی است.'},
+    {wrong:'هر محلولی برق را رد می‌کند.', right:'فقط محلولِ ترکیباتِ یونی رساناست؛ محلولِ مولکولی مثلِ شکر رسانا نیست.'},
+    {wrong:'جرم در واکنشِ شیمیایی از بین می‌رود یا اضافه می‌شود.', right:'طبقِ قانونِ پایستگیِ جرم، جرم نه از بین می‌رود نه اضافه می‌شود.'},
+    {wrong:'بلور فقط به شکلِ مکعب است.', right:'بلورهای موادِ مختلف شکل‌های هندسیِ متفاوتی دارند.'}
+  ],
+  mindnodes:['قاعده‌ی اکتت','پیوندِ یونی','پیوندِ کووالانسی','رسانایی محلول‌ها','آهن در خون','بلورها','پایستگیِ جرم','ترکیب‌ها در زندگی'],
+  review:[
+    {t:'قاعده‌ی اکتت', d:'اتم‌ها می‌خواهند ۸ الکترون در مدارِ آخر داشته باشند.'},
+    {t:'پیوندِ یونی', d:'انتقالِ الکترون بینِ فلز و نافلز؛ مثال: نمکِ خوراکی.'},
+    {t:'پیوندِ کووالانسی', d:'اشتراکِ الکترون بینِ دو نافلز؛ مثال: آب.'},
+    {t:'قانونِ پایستگیِ جرم', d:'جرمِ واکنش‌دهنده‌ها = جرمِ فرآورده‌ها.'},
+    {t:'آهن در خون', d:'یونِ Fe²⁺ اکسیژن را در بدن حمل می‌کند.'}
+  ],
+  quiz:[
+    {type:'mcq', q:'ماده‌ای که از دو یا چند نوع اتمِ متفاوت تشکیل شده باشد چه نام دارد؟', opts:['عنصر','ترکیب','یون'], correct:1, explain:'ترکیب از چند نوع اتمِ متفاوت ساخته می‌شود.'},
+    {type:'mcq', q:'اتم‌های فلز برای رسیدن به قاعده‌ی اکتت چه‌کار می‌کنند؟', opts:['الکترون می‌گیرند','الکترون از دست می‌دهند','پروتون از دست می‌دهند'], correct:1, explain:'فلزها با ازدست‌دادنِ الکترون به آرایشِ گازِ نجیبِ قبلی می‌رسند.'},
+    {type:'tf', q:'در پیوندِ کووالانسی، الکترون از یک اتم به اتمِ دیگر منتقل می‌شود.', opts:['درست','غلط'], correct:1, explain:'در پیوندِ کووالانسی، الکترون به‌اشتراک گذاشته می‌شود نه منتقل.'},
+    {type:'fill', q:'جاذبه‌ی بینِ یون‌های مثبت و منفی چه نام دارد؟', answer:'پیوند یونی', explain:'این جاذبه، پیوندِ یونی نام دارد.'},
+    {type:'mcq', q:'محلولِ کدام ماده جریانِ الکتریکی را از خودش عبور می‌دهد؟', opts:['شکر در آب','نمکِ خوراکی در آب','اتیلن‌گلیکول در آب'], correct:1, explain:'نمک یک ترکیبِ یونی است و یون‌های آزاد رسانایی ایجاد می‌کنند.'},
+    {type:'mcq', q:'یونِ آهن (Fe²⁺) در بدن مستقیماً در ساختِ کدام‌یک نقش دارد؟', opts:['هموگلوبین','پروتئینِ مو','مینای دندان'], correct:0, explain:'یونِ آهن بخشِ کلیدیِ هموگلوبین است.'},
+    {type:'fill', q:'اگر ۲۸ گرم نیتروژن با ۶ گرم هیدروژن ترکیب شود، جرمِ آمونیاکِ تولیدشده چند گرم است؟', answer:'34', explain:'طبقِ قانونِ پایستگیِ جرم: ۲۸+۶=۳۴ گرم.'},
+    {type:'mcq', q:'پلی‌اتیلن از تغییرِ شیمیاییِ کدام ماده به‌دست می‌آید؟', opts:['اتن','آمونیاک','اتانول'], correct:0, explain:'اتن (اتیلن) با پلیمری‌شدن به پلی‌اتیلن تبدیل می‌شود.'},
+    {type:'mcq', q:'کدام ترکیب به‌عنوانِ ضدیخِ رادیاتورِ خودرو استفاده می‌شود؟', opts:['اتیلن‌گلیکول','آبِ آهک','آمونیاک'], correct:0, explain:'اتیلن‌گلیکول نقطه‌ی انجمادِ آب را پایین می‌آورد.'},
+    {type:'tf', q:'مولکولِ اکسیژن (O₂) با یک پیوندِ کووالانسیِ ساده به هم متصل است.', opts:['درست','غلط'], correct:1, explain:'مولکولِ اکسیژن با پیوندِ دوگانه (دو پیوند) به هم متصل است.'}
+  ]
+},
+{
+  id:3, icon:'🌍', title:'به دنبال محیطی بهتر برای زندگی', status:'ready',
+  blurb:'چرخه‌های طبیعی، نفتِ خام، پلاستیک‌ها و اثرِ ما بر محیطِ زیست.',
+  goals:['چرخه‌ی کربن را توضیح بدهی','اثرِ سوختِ فسیلی بر آب‌وهوا را بشناسی','برجِ تقطیرِ نفت را بفهمی','واکنشِ پلیمری‌شدن را توضیح بدهی','راه‌های کاهشِ آلودگیِ پلاستیک را بدانی'],
+  hook:'وقتی یک برگِ خشک روی زمین می‌پوسد، کربنِ آن به کجا می‌رود؟',
+  lessons:[
+    {id:'l1', title:'چرخه‌ها و چرخه‌ی کربن',
+      startQ:'چرا هوایی که میلیون‌ها سالِ پیش نفس می‌کشیدیم، امروز هم قابلِ نفس‌کشیدن است؟',
+      think:{q:'چرخه‌های طبیعی (کربن، آب، سنگ) چه رابطه‌ای با هم دارند؟', opts:['کاملاً مستقل از هم عمل می‌کنند','به هم مرتبط‌اند و روی هم اثر می‌گذارند','فقط چرخه‌ی آب مهم است'], correct:1,
+       explain:'چرخه‌های طبیعی به هم مرتبط‌اند؛ تغییری هرچند اندک در یکی، فعالیت‌های چرخه‌های دیگر را هم تحتِ تأثیر قرار می‌دهد.'},
+      simple:'چرخه مجموعه‌ای از تغییرهاست که هیچ‌گاه به پایان نمی‌رسد و بارها تکرار می‌شود. نمونه‌ها: چرخه‌ی کربن، آب، سنگ، گیاهان.',
+      scientific:'در چرخه‌ی کربن: کربنِ هوا (CO₂) با فتوسنتز وارد بدنِ گیاه/جانور می‌شود و با تنفس برمی‌گردد؛ با مرگ و پوسیدگی وارد خاک می‌شود (کود، سوختِ فسیلی)؛ با سوزاندنِ موادِ آلی دوباره وارد هوا می‌شود؛ با بارانِ اسیدی و سنگ‌های آهکی به زمین بازمی‌گردد.',
+      real:'وقتی برگ‌های پاییزی زیرِ درخت می‌پوسند، دقیقاً همین چرخه در حیاطِ خانه‌ی تو در حالِ انجام است.',
+      know:'این چرخه در هر مرحله برگشت‌پذیر است — کربن هیچ‌وقت واقعاً «از بین» نمی‌رود.',
+      tech:'ماهواره‌های اقلیمی مقدارِ CO₂ جو را به‌طورِ مداوم اندازه می‌گیرند و به دانشمندان کمک می‌کنند تغییراتِ چرخه‌ی کربن را دنبال کنند.',
+      exp:{type:'mental', text:'یک برگِ خشک را در نظر بگیر که روی زمین می‌پوسد، در برابرِ همان برگ اگر آن را بسوزانیم. کربنِ هرکدام با چه سرعتی و به کجا می‌رود؟'},
+      challenge:{q:'وقتی یک برگِ خشک می‌پوسد، کربنِ آن به کجا می‌رود؟ و اگر همان برگ را بسوزانیم چه فرقی می‌کند؟', a:'با پوسیدن، کربن وارد خاک می‌شود (و می‌تواند کود شود)؛ با سوزاندن، کربن سریع و به‌شکلِ CO₂ مستقیماً وارد هوا می‌شود.'}
+    },
+    {id:'l2', title:'سوختِ فسیلی و اثراتِ افزایشِ CO₂',
+      startQ:'چرا زمستان‌ها گاهی شکوفه‌های درختان زودتر از موعد باز می‌شوند؟',
+      think:{q:'کدام‌یک نتیجه‌ی افزایشِ بیش‌ازحدِ کربن‌دی‌اکسید در جو نیست؟', opts:['گرمایشِ زمین','ذوبِ یخ‌های قطبی','افزایشِ اکسیژنِ هوا'], correct:2,
+       explain:'افزایشِ CO₂ باعثِ گرمایشِ زمین، ذوبِ یخ‌ها، تغییرِ فصل‌ها و بارانِ اسیدی می‌شود، نه افزایشِ اکسیژنِ هوا.'},
+      simple:'مصرفِ سوختِ فسیلی برای تولیدِ گرما و انرژی، مقدارِ زیادی گازِ کربنیک تولید می‌کند — مهم‌ترین عاملِ برهم‌زننده‌ی چرخه‌های طبیعی.',
+      scientific:'نتایجِ افزایشِ CO₂: افزایشِ دمای زمین، ذوبِ یخ‌های قطبی، بالاآمدنِ سطحِ آب‌های آزاد، تغییرِ فصل‌ها (مثلِ بازشدنِ زودهنگامِ شکوفه‌ها)، بارانِ اسیدی و آلودگیِ هوا.',
+      real:'گزارش‌های هواشناسی درباره‌ی «گرم‌ترین تابستانِ چند سالِ اخیر» معمولاً به همین افزایشِ CO₂ اشاره دارند.',
+      know:'باز‌شدنِ زودهنگامِ شکوفه‌ها در زمستان، نشانه‌ای از افزایشِ غیرِطبیعیِ دمای هواست.',
+      tech:'به‌خاطرِ همین اثرات، پنل‌های خورشیدی و توربین‌های بادی به‌عنوانِ انرژی‌های نو، جایگزینِ تمیزتری برایِ سوختِ فسیلی معرفی شده‌اند.',
+      exp:{type:'mental', text:'فرض کن دمای زمین هرسال کمی بالاتر برود. چه اتفاقی برایِ زمانِ شکوفه‌دادنِ درختانِ باغِ شما می‌افتد؟'},
+      challenge:{q:'چرا بازشدنِ زودهنگامِ شکوفه‌های درختان در زمستان نگران‌کننده است؟', a:'چون نشان می‌دهد دمای هوا در فصلِ سرد بالاتر از حدِ معمول رفته — نشانه‌ای از به‌هم‌خوردنِ چرخه‌های طبیعی.'}
+    },
+    {id:'l3', title:'نفتِ خام و برجِ تقطیر',
+      startQ:'چطور از یک مایعِ سیاهِ غلیظ، هم بنزین، هم قیر، و هم گاز به‌دست می‌آید؟',
+      think:{q:'در برجِ تقطیر، هیدروکربن‌های نفت بر اساسِ چه ویژگی‌ای از هم جدا می‌شوند؟', opts:['رنگ','نقطه‌جوش','بو'], correct:1,
+       explain:'هیدروکربن‌ها بر اساسِ تفاوتِ نقطه‌جوششان از هم جدا می‌شوند؛ هرچه کربنِ بیشتری داشته باشند، نقطه‌جوششان بالاتر است.'},
+      simple:'نفتِ خام مایعی غلیظ و سیاه‌رنگ است، مخلوطی از صدها ترکیب به‌نامِ هیدروکربن. در برجِ تقطیر با حرارت‌دادن، این ترکیب‌ها بخار و از هم جدا می‌شوند.',
+      scientific:'چون نقطه‌جوشِ برخی اجزا به هم نزدیک است، به‌جایِ جداسازیِ کامل، «برشِ نفتی» به‌دست می‌آید — گروهی از هیدروکربن‌ها با نقطه‌جوشِ نزدیک به هم. هرچه تعدادِ کربنِ هیدروکربن بیشتر باشد، نیروی ربایشیِ مولکولی و نقطه‌جوش هم بیشتر می‌شود؛ به همین دلیل برش‌های پایینِ برج سنگین‌ترند.',
+      real:'بنزینِ خودرو، نفتِ‌سفیدِ چراغ، و قیرِ آسفالتِ خیابان — همه از همین یک مایعِ سیاه و از همین یک برج به‌دست می‌آیند.',
+      know:'دستگاهِ تقطیر در آزمایشگاه هم دقیقاً بر همین اصل کار می‌کند: جداسازیِ دو مایع بر اساسِ اختلافِ نقطه‌جوش.',
+      tech:'مهندسیِ شیمیِ مدرن دائم در حالِ بهینه‌سازیِ برج‌های تقطیر برای مصرفِ انرژیِ کمتر و آلایندگیِ پایین‌تر است.',
+      exp:{type:'mental', text:'اگر مولکولِ A کربنِ بیشتری نسبت به مولکولِ B داشته باشد، نقطه‌جوشِ کدام‌یک بالاتر است؟'},
+      challenge:{q:'اگر مولکولِ A کربنِ بیشتری از مولکولِ B داشته باشد، نقطه‌جوشِ کدام‌یک بالاتر است؟', a:'مولکولِ A، چون هرچه کربنِ هیدروکربن بیشتر باشد، نیروی ربایشیِ مولکولی و نقطه‌جوش هم افزایش می‌یابد.'}
+    },
+    {id:'l4', title:'اتن، پلیمری‌شدن و پلاستیک‌ها',
+      startQ:'چرا مغازه‌دارها گاهی موزهای نارس را زودتر می‌رسانند؟',
+      think:{q:'کدام گاز به‌طورِ طبیعی از میوه‌های رسیده مثلِ موز آزاد می‌شود؟', opts:['اکسیژن','اتن (اتیلن)','نیتروژن'], correct:1,
+       explain:'اتن (اتیلن) گازی است که میوه‌های رسیده آزاد می‌کنند و در صنعت هم برای رساندنِ میوه‌های نارس استفاده می‌شود.'},
+      simple:'اتن (C₂H₄) گازی بی‌رنگ و بی‌بوست. اگر آن را در ظرفِ دربسته حرارت دهیم، پیوندِ دوگانه‌ی کربنی می‌شکند و مولکول‌های کوچک به هم متصل می‌شوند — این واکنش را «پلیمری‌شدن» می‌گویند و پلاستیک (پلی‌اتیلن) تولید می‌کند.',
+      scientific:'پلاستیک‌های نفتی ارزان، بادوام و مستحکم‌اند — همان ویژگی که باعثِ محبوبیتشان شده، باعث می‌شود سال‌ها در طبیعت باقی بمانند و تجزیه نشوند. راهِ‌حل: بازگردانی، استفاده‌ی مجدد، صرفه‌جویی، کاهشِ مصرف.',
+      real:'الیافِ طبیعی مثلِ پنبه و پشم سریع‌تر در طبیعت تجزیه می‌شوند چون موجوداتِ تجزیه‌کننده می‌توانند ساختارِ زیستی‌شان را بشناسند؛ پلاستیکِ مصنوعی برایِ طبیعت ناآشناست.',
+      know:'اتن هم‌زمان هم یک هورمونِ طبیعیِ گیاهی است و هم موادِ اولیه‌ی صنعتِ پلاستیک‌سازی.',
+      tech:'فناوریِ «بازیافتِ شیمیایی» امروز پلاستیک‌ها را دوباره به مونومر تبدیل می‌کند تا از نو قابلِ استفاده باشند؛ چاپگرهای سه‌بعدی هم از بسپارهایی مشابهِ پلی‌اتیلن استفاده می‌کنند.',
+      exp:{type:'mental', text:'یک موزِ نارس را در یک کیسه‌ی بسته با یک سیب می‌گذاریم و موزِ دیگری را بیرونِ کیسه رها می‌کنیم. کدام‌یک زودتر می‌رسد و چرا؟'},
+      challenge:{q:'پلاستیک‌های نفتی ارزان و بادوامند. همین ویژگیِ خوب چه مشکلی برای محیطِ زیست ایجاد می‌کند؟', a:'همان «عمرِ طولانی» که پلاستیک را باکیفیت می‌کند، باعث می‌شود در طبیعت هم سال‌ها باقی بماند و تجزیه نشود.'}
+    }
+  ],
+  mistakes:[
+    {wrong:'چرخه‌های طبیعی مستقل از هم عمل می‌کنند.', right:'چرخه‌های طبیعی به هم مرتبط‌اند؛ به‌هم‌خوردنِ یکی، بقیه را هم تحتِ تأثیر قرار می‌دهد.'},
+    {wrong:'نفتِ خام یک ماده‌ی خالص است.', right:'نفتِ خام مخلوطی از صدها هیدروکربنِ متفاوت است.'},
+    {wrong:'همه‌ی پلاستیک‌ها سریع در طبیعت تجزیه می‌شوند.', right:'اکثرِ پلاستیک‌های مصنوعی سال‌ها در طبیعت باقی می‌مانند.'}
+  ],
+  mindnodes:['چرخه‌ها','چرخه‌ی کربن','سوختِ فسیلی','نفتِ خام','برجِ تقطیر','اتن','پلیمری‌شدن','پلاستیک‌ها'],
+  review:[
+    {t:'چرخه‌ی کربن', d:'گردشِ کربن بینِ هوا، خاک، آب و جانداران؛ برگشت‌پذیر است.'},
+    {t:'نفتِ خام', d:'مخلوطی از صدها هیدروکربن؛ در برجِ تقطیر به برش‌ها جدا می‌شود.'},
+    {t:'اتن', d:'گازِ طبیعیِ رساننده‌ی میوه؛ ماده‌ی اولیه‌ی پلی‌اتیلن.'},
+    {t:'پلیمری‌شدن', d:'شکستنِ پیوندِ دوگانه و اتصالِ مونومرها به زنجیره‌ی بلند.'},
+    {t:'چهار راهِ کاهشِ آلودگی', d:'بازگردانی، استفاده‌ی مجدد، صرفه‌جویی، کاهشِ مصرف.'}
+  ],
+  quiz:[
+    {type:'mcq', q:'چرخه در علوم به چه معناست؟', opts:['مجموعه‌ای از تغییرها که تکرار می‌شود','یک واکنشِ شیمیاییِ یک‌باره','نوعی ترکیبِ یونی'], correct:0, explain:'چرخه هیچ‌گاه به پایان نمی‌رسد و بارها تکرار می‌شود.'},
+    {type:'fill', q:'کربنِ هوا از طریقِ کدام فرآیند وارد بدنِ گیاهان می‌شود؟', answer:'فتوسنتز', explain:'فتوسنتز، CO₂ را وارد بدنِ گیاه می‌کند.'},
+    {type:'tf', q:'مصرفِ سوختِ فسیلی هیچ اثری بر چرخه‌ی کربن ندارد.', opts:['درست','غلط'], correct:1, explain:'مصرفِ سوختِ فسیلی مهم‌ترین عاملِ برهم‌زننده‌ی این چرخه است.'},
+    {type:'mcq', q:'نفتِ خام از نظرِ ترکیب چگونه ماده‌ای است؟', opts:['یک عنصرِ خالص','مخلوطی از صدها هیدروکربن','یک ترکیبِ یونیِ ساده'], correct:1, explain:'نفتِ خام مخلوطی از هیدروکربن‌هاست.'},
+    {type:'mcq', q:'در برجِ تقطیر، هیدروکربن‌ها بر اساسِ چه ویژگی‌ای از هم جدا می‌شوند؟', opts:['رنگ','نقطه‌جوش','بو'], correct:1, explain:'اختلافِ نقطه‌جوش، اساسِ جداسازی در تقطیر است.'},
+    {type:'mcq', q:'گازِ اتن در کشاورزی برای چه‌کاری استفاده می‌شود؟', opts:['رساندنِ میوه‌های نارس','آبیاریِ گیاهان','ازبین‌بردنِ آفات'], correct:0, explain:'اتن میوه‌های نارس را می‌رساند.'},
+    {type:'fill', q:'واکنشِ تبدیلِ اتن به پلی‌اتیلن را چه می‌نامند؟', answer:'پلیمری شدن', explain:'به این واکنش «پلیمری‌شدن» می‌گویند.'},
+    {type:'mcq', q:'کدام‌یک راهِ کاهشِ آلودگیِ پلاستیک‌هاست؟', opts:['افزایشِ مصرف','بازگردانی','دفنِ بدونِ بازیافت'], correct:1, explain:'بازگردانی یکی از چهار راهِ اصلیِ کاهشِ آلودگیِ پلاستیک است.'},
+    {type:'tf', q:'الیافِ طبیعی مثلِ پنبه معمولاً سریع‌تر از پلاستیک تجزیه می‌شوند.', opts:['درست','غلط'], correct:0, explain:'ساختارِ زیستیِ الیافِ طبیعی برای تجزیه‌کننده‌های طبیعت آشناست.'},
+    {type:'mcq', q:'کدام گازِ گلخانه‌ای نقشِ اصلی را در چرخه‌ی کربن دارد؟', opts:['کربن‌دی‌اکسید','هلیوم','آرگون'], correct:0, explain:'CO₂ محورِ اصلیِ چرخه‌ی کربن است.'}
+  ]
+}
+];
+// چهار تا پانزده: جای‌گاه آماده برای فصل‌های بعدی — همین ساختار را برایشان پر کنید
+const SOON_TITLES = [
+  {id:4, icon:'🏃', title:'حرکت چیست؟'}, {id:5, icon:'💪', title:'نیرو'},
+  {id:6, icon:'🌋', title:'زمین‌ساخت ورقه‌ای'}, {id:7, icon:'🪨', title:'آثاری از گذشته زمین'},
+  {id:8, icon:'🌊', title:'فشار و آثار آن'}, {id:9, icon:'⚙️', title:'ماشین‌ها'},
+  {id:10, icon:'🪐', title:'نگاهی به فضا'}, {id:11, icon:'🌿', title:'گوناگونی جانداران'},
+  {id:12, icon:'🌱', title:'دنیای گیاهان'}, {id:13, icon:'🐛', title:'جانوران بی‌مهره'},
+  {id:14, icon:'🐟', title:'جانوران مهره‌دار'}, {id:15, icon:'🤝', title:'با هم زیستن'}
+];
+SOON_TITLES.forEach(t=>CHAPTERS.push({id:t.id, icon:t.icon, title:t.title, status:'soon', blurb:'به‌زودی تکمیل می‌شود.', lessons:[], quiz:[]}));
+
+/* ====================== STATE (localStorage) ====================== */
+const LS_KEY='science9_state_v1';
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || defaultState(); }catch(e){ return defaultState(); }
+}
+function defaultState(){ return {points:0, completedLessons:{}, quizScores:{}, theme:'light', lastChapter:null}; }
+let STATE = loadState();
+function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(STATE)); }
+function addPoints(n){ STATE.points += n; saveState(); renderLevelChip(); }
+function markLessonDone(chId,lessonId){
+  STATE.completedLessons[chId] = STATE.completedLessons[chId] || [];
+  if(!STATE.completedLessons[chId].includes(lessonId)){
+    STATE.completedLessons[chId].push(lessonId); addPoints(10); saveState();
+  }
+}
+function chapterProgress(ch){
+  if(!ch.lessons || !ch.lessons.length) return 0;
+  const done = (STATE.completedLessons[ch.id]||[]).length;
+  return Math.round(done/ch.lessons.length*100);
+}
+const LEVELS=[{min:0,name:'تازه‌کار',emoji:'🌱'},{min:50,name:'کاوشگرِ علوم',emoji:'🔬'},{min:150,name:'دانشمندِ کوچک',emoji:'🧠'},{min:300,name:'پژوهشگر',emoji:'🚀'},{min:500,name:'دانشمندِ علومِ نهم',emoji:'🏆'}];
+function currentLevel(){ let lv=LEVELS[0]; for(const l of LEVELS){ if(STATE.points>=l.min) lv=l; } return lv; }
+function renderLevelChip(){
+  const lv=currentLevel();
+  document.getElementById('levelName').textContent=lv.name;
+  document.getElementById('levelPts').textContent=fa(STATE.points);
+  document.querySelector('#levelChip').firstChild.textContent=lv.emoji+' ';
+}
+function fa(n){ return String(n).replace(/[0-9]/g, d=>'۰۱۲۳۴۵۶۷۸۹'[d]); }
+function toggleTheme(){
+  STATE.theme = STATE.theme==='dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', STATE.theme);
+  saveState();
+}
+
+/* ====================== ROUTER ====================== */
+let CURVIEW={route:'home'};
+function nav(route, params={}){
+  CURVIEW={route,...params};
+  document.querySelectorAll('#mainnav button').forEach(b=>b.classList.toggle('active', b.dataset.r===route));
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function getChapter(id){ return CHAPTERS.find(c=>c.id===Number(id)); }
+
+function setCrumb(parts){
+  const bar=document.getElementById('crumbbar');
+  bar.innerHTML = parts.map((p,i)=>{
+    const sep = i>0 ? '<span class="sep">›</span>' : '';
+    return sep + (p.onclick ? `<b onclick="${p.onclick}">${p.label}</b>` : `<span>${p.label}</span>`);
+  }).join(' ');
+}
+
+function render(){
+  const app=document.getElementById('app');
+  if(CURVIEW.route==='home') return renderHome(app);
+  if(CURVIEW.route==='chapters') return renderChapters(app);
+  if(CURVIEW.route==='chapter') return renderChapterPage(app, CURVIEW.id, CURVIEW.tab||'lessons', CURVIEW.lessonIdx||0);
+  if(CURVIEW.route==='testme') return renderTestMe(app);
+  if(CURVIEW.route==='examall') return renderExamAll(app);
+  if(CURVIEW.route==='progress') return renderProgress(app);
+}
+
+/* ---------- HOME ---------- */
+function renderHome(app){
+  setCrumb([{label:'علومِ نهم', onclick:"nav('home')"}]);
+  const totalLessons = CHAPTERS.reduce((s,c)=>s+(c.lessons?c.lessons.length:0),0);
+  const doneLessons = Object.values(STATE.completedLessons).reduce((s,a)=>s+a.length,0);
+  app.innerHTML = `
+  <section id="hero">
+    <div class="tag mono">علومِ تجربی · پایه نهم</div>
+    <h1>علوم نهم را فقط نخوان؛<br>کشفش کن! 🔬</h1>
+    <p>یادگیریِ علوم با مثال‌های واقعی، چالش، معما، آزمایشِ ذهنی و فناوریِ روز</p>
+    <button class="btn" onclick="nav('chapters')">شروعِ یادگیری 🚀</button>
+    <div class="statsrow">
+      <div class="statbox"><div class="n">${fa(15)}</div><div class="l">فصل</div></div>
+      <div class="statbox"><div class="n">${fa(totalLessons)}</div><div class="l">درسِ آماده</div></div>
+      <div class="statbox"><div class="n">${fa(doneLessons)}</div><div class="l">درسِ تمام‌شده توسطِ تو</div></div>
+    </div>
+  </section>
+  <div class="wrap">
+    <h2 class="sectitle">فصل‌های علوم</h2>
+    <p class="secsub">هر فصل با مثال، چالش، معما و آزمونِ خودش — از همین‌جا شروع کن.</p>
+    <div class="chgrid">${CHAPTERS.map(chapterCardHTML).join('')}</div>
+  </div>`;
+  renderLevelChip();
+}
+function chapterCardHTML(ch){
+  const soon = ch.status==='soon';
+  const prog = soon?0:chapterProgress(ch);
+  return `<div class="chcard ${soon?'soon':''}">
+    <div class="ch-top"><div class="ch-icon">${ch.icon}</div><div><div class="ch-num mono">فصلِ ${fa(ch.id)}</div><div class="ch-title">${ch.title}</div></div></div>
+    <p>${ch.blurb}</p>
+    <div class="${soon?'badgepill soon':'badgepill'}">${soon?'به‌زودی':'آماده'}</div>
+    ${!soon?`<div class="progbar"><div style="width:${prog}%"></div></div><div class="progtext">${fa(prog)}٪ پیشرفت</div>`:''}
+    <button class="btn small ${soon?'ghost':''}" ${soon?'disabled style="opacity:.5;cursor:not-allowed;"':`onclick="nav('chapter',{id:${ch.id}})"`}>${soon?'به‌زودی':'شروعِ فصل →'}</button>
+  </div>`;
+}
+
+/* ---------- CHAPTERS LIST ---------- */
+function renderChapters(app){
+  setCrumb([{label:'علومِ نهم', onclick:"nav('home')"},{label:'همه‌ی فصل‌ها'}]);
+  app.innerHTML = `<div class="wrap">
+    <h2 class="sectitle">همه‌ی فصل‌های علوم نهم</h2>
+    <p class="secsub">۱۵ فصلِ کاملِ کتاب — فصل‌های آماده را همین حالا شروع کن.</p>
+    <div class="chgrid">${CHAPTERS.map(chapterCardHTML).join('')}</div>
+  </div>`;
+}
+
+/* ---------- CHAPTER PAGE ---------- */
+function renderChapterPage(app, id, tab, lessonIdx){
+  const ch = getChapter(id);
+  if(!ch || ch.status==='soon'){ nav('chapters'); return; }
+  STATE.lastChapter=id; saveState();
+  setCrumb([{label:'علومِ نهم', onclick:"nav('home')"},{label:'فصل‌ها', onclick:"nav('chapters')"},{label:'فصلِ '+fa(ch.id)+': '+ch.title}]);
+  const prog = chapterProgress(ch);
+  app.innerHTML = `<div class="wrap">
+    <div class="chhead">
+      <div class="ch-icon-lg">${ch.icon}</div>
+      <div><div class="mono" style="color:var(--ink-dim);font-size:12px;">فصلِ ${fa(ch.id)}</div><h2 class="sectitle" style="margin:0;">${ch.title}</h2></div>
+    </div>
+    <div class="progbar" style="max-width:340px;"><div style="width:${prog}%"></div></div>
+    <div class="progtext" style="margin-bottom:6px;">${fa(prog)}٪ از این فصل را کامل کرده‌ای</div>
+
+    <div class="chtabs">
+      <button data-tab="lessons" class="${tab==='lessons'?'active':''}" onclick="nav('chapter',{id:${ch.id},tab:'lessons',lessonIdx:0})">📚 درس‌ها</button>
+      <button data-tab="mistakes" class="${tab==='mistakes'?'active':''}" onclick="nav('chapter',{id:${ch.id},tab:'mistakes'})">⚠️ اشتباهاتِ رایج</button>
+      <button data-tab="summary" class="${tab==='summary'?'active':''}" onclick="nav('chapter',{id:${ch.id},tab:'summary'})">📌 خلاصه و نقشه‌ی مفهومی</button>
+      <button data-tab="review" class="${tab==='review'?'active':''}" onclick="nav('chapter',{id:${ch.id},tab:'review'})">⚡ مرورِ سریع</button>
+      <button data-tab="quiz" class="${tab==='quiz'?'active':''}" onclick="nav('chapter',{id:${ch.id},tab:'quiz'})">🎯 آزمونِ فصل</button>
+    </div>
+
+    <div id="tabbody"></div>
+  </div>`;
+  const body=document.getElementById('tabbody');
+  if(tab==='lessons') renderLessonTab(body, ch, lessonIdx||0);
+  if(tab==='mistakes') renderMistakesTab(body, ch);
+  if(tab==='summary') renderSummaryTab(body, ch);
+  if(tab==='review') renderReviewTab(body, ch);
+  if(tab==='quiz') renderQuizTab(body, ch, 'chapter');
+}
+
+function renderLessonTab(body, ch, idx){
+  const lessons=ch.lessons; const lesson=lessons[idx];
+  const done = (STATE.completedLessons[ch.id]||[]);
+  body.innerHTML = `
+    <div class="lesson-nav">${lessons.map((l,i)=>`<button class="${i===idx?'active':''} ${done.includes(l.id)?'done':''}" onclick="nav('chapter',{id:${ch.id},tab:'lessons',lessonIdx:${i}})">${fa(i+1)}. ${l.title}</button>`).join('')}</div>
+    <div class="lessonblock" id="lessonblock"></div>
+    <div class="lesson-footer-nav">
+      <button class="btn ghost small" ${idx===0?'disabled style="opacity:.4"':''} onclick="nav('chapter',{id:${ch.id},tab:'lessons',lessonIdx:${idx-1}})">→ درسِ قبلی</button>
+      <button class="btn small" onclick="finishLesson(${ch.id},'${lesson.id}',${idx},${lessons.length})">${idx===lessons.length-1?'پایانِ درس‌ها ✓':'درسِ بعدی ←'}</button>
+    </div>`;
+  document.getElementById('lessonblock').innerHTML = lessonHTML(lesson);
+}
+function lessonHTML(l){
+  return `
+  <div class="lblock startq"><div class="lb-title">🤔 سؤالِ شروع</div><p>${l.startQ}</p></div>
+
+  <div class="lblock think" id="thinkBlock">
+    <div class="lb-title">🧠 فکر کن!</div>
+    <p>${l.think.q}</p>
+    <div class="think-opts">${l.think.opts.map((o,i)=>`<button onclick="answerThink(this,${l.think.correct},${i})">${o}</button>`).join('')}</div>
+    <div class="think-explain" id="thinkExplain">${l.think.explain}</div>
+  </div>
+
+  <div class="lblock concept">
+    <div class="lb-title">📖 آموزشِ مفهوم</div>
+    <p>${l.simple}</p>
+    <div class="sci"><b class="tagline">🔬 توضیحِ علمی</b>${l.scientific}</div>
+  </div>
+
+  <div class="lblock"><div class="lb-title">🌍 در زندگیِ واقعی</div><p>${l.real}</p></div>
+
+  <div class="lblock"><div class="lb-title">💡 آیا می‌دانستی؟</div><p>${l.know}</p></div>
+
+  <div class="lblock"><div class="lb-title">🚀 فناوریِ امروز</div><p>${l.tech}</p></div>
+
+  <div class="lblock experiment"><div class="lb-title">🔬 ${l.exp.type==='real'?'آزمایش کن!':'آزمایشِ ذهنی'}</div><p>${l.exp.text}</p></div>
+
+  <div class="lblock challenge">
+    <div class="lb-title">🧩 چالشِ این درس</div>
+    <p>${l.challenge.q}</p>
+    <button class="cbtn" onclick="revealChallenge(this)">نمایشِ پاسخ</button>
+    <div class="cans">${l.challenge.a}</div>
+  </div>`;
+}
+function answerThink(btn, correctIdx, chosenIdx){
+  const box=btn.closest('.think');
+  box.querySelectorAll('.think-opts button').forEach((b,i)=>{
+    b.classList.add('disabled'); b.style.pointerEvents='none';
+    if(i===correctIdx) b.classList.add('correct');
+    else if(i===chosenIdx) b.classList.add('wrong');
+  });
+  box.querySelector('.think-explain').classList.add('show');
+}
+function revealChallenge(btn){
+  const box=btn.closest('.challenge');
+  const ans=box.querySelector('.cans');
+  if(!ans.classList.contains('show')){ ans.classList.add('show'); btn.textContent='پنهان‌کردنِ پاسخ'; addPoints(3); }
+  else{ ans.classList.remove('show'); btn.textContent='نمایشِ پاسخ'; }
+}
+function finishLesson(chId, lessonId, idx, total){
+  markLessonDone(chId, lessonId);
+  if(idx<total-1) nav('chapter',{id:chId,tab:'lessons',lessonIdx:idx+1});
+  else nav('chapter',{id:chId,tab:'quiz'});
+}
+
+function renderMistakesTab(body, ch){
+  body.innerHTML = `<h3 style="margin-bottom:16px;">⚠️ اشتباهاتِ رایجِ دانش‌آموزان</h3>` +
+    ch.mistakes.map(m=>`<div class="mistake"><div class="wrong-line">❌ ${m.wrong}</div><div class="right-line">✅ ${m.right}</div></div>`).join('');
+}
+function renderSummaryTab(body, ch){
+  body.innerHTML = `
+    <h3 style="margin-bottom:16px;">📌 آنچه در این فصل یاد گرفتیم</h3>
+    <div class="mindmap">
+      <div class="mm-center">${ch.title}</div>
+      ${ch.mindnodes.map(n=>`<div class="mm-node">${n}</div>`).join('')}
+    </div>`;
+}
+function renderReviewTab(body, ch){
+  body.innerHTML = `<h3 style="margin-bottom:16px;">⚡ مرورِ سریع پیشِ از امتحان</h3>
+    <div class="reviewgrid">${ch.review.map(r=>`<div class="reviewcard"><b>${r.t}</b><span>${r.d}</span></div>`).join('')}</div>`;
+}
+
+/* ---------- QUIZ (shared: chapter quiz / testme / examall) ---------- */
+function renderQuizTab(body, ch, mode){
+  let score=0, answered=0;
+  const qs = ch.quiz;
+  body.innerHTML = `<h3 style="margin-bottom:6px;">🎯 آزمونِ فصل</h3><p class="secsub">امتیاز: <span id="qsc">۰</span> از ${fa(qs.length)}</p><div id="qwrap"></div><div id="qresultwrap"></div>`;
+  const qwrap=document.getElementById('qwrap');
+  qs.forEach((q,qi)=> qwrap.appendChild(buildQuestionCard(q, qi, ()=>{ score++; document.getElementById('qsc').textContent=fa(score); }, ()=>{
+    answered++;
+    if(answered===qs.length){
+      STATE.quizScores[ch.id]=Math.round(score/qs.length*100); saveState(); addPoints(20);
+      document.getElementById('qresultwrap').innerHTML = resultDashHTML(score, qs.length, ch.title);
+    }
+  })));
+}
+function buildQuestionCard(q, qi, onCorrect, onAnswered){
+  const card=document.createElement('div'); card.className='qcard';
+  const typeLabel={mcq:'چهارگزینه‌ای',tf:'درست / غلط',fill:'جای خالی'}[q.type]||'';
+  let bodyHTML = `<div class="qtype">${typeLabel}</div><p class="q">${fa(qi+1)}. ${q.q}</p>`;
+  if(q.type==='mcq' || q.type==='tf'){
+    bodyHTML += `<div class="opts">${q.opts.map((o,oi)=>`<button class="opt" data-oi="${oi}">${o}</button>`).join('')}</div><div class="qexplain">${q.explain}</div>`;
+  } else if(q.type==='fill'){
+    bodyHTML += `<input class="fillinput" placeholder="پاسخت را بنویس..."><br><button class="qsubmit">ثبتِ پاسخ</button><div class="qexplain"></div>`;
+  }
+  card.innerHTML = bodyHTML;
+  if(q.type==='mcq' || q.type==='tf'){
+    card.querySelectorAll('.opt').forEach(btn=>{
+      btn.onclick=()=>{
+        const oi=+btn.dataset.oi;
+        card.querySelectorAll('.opt').forEach(b=>b.classList.add('disabled'));
+        if(oi===q.correct){ btn.classList.add('correct'); onCorrect(); }
+        else{ btn.classList.add('wrong'); card.querySelectorAll('.opt')[q.correct].classList.add('correct'); }
+        card.querySelector('.qexplain').classList.add('show');
+        onAnswered();
+      };
+    });
+  } else if(q.type==='fill'){
+    const submit=card.querySelector('.qsubmit');
+    submit.onclick=()=>{
+      const val=card.querySelector('.fillinput').value.trim();
+      const ok = val && q.answer.toString().replace(/\s/g,'').includes(val.replace(/\s/g,'')) || val.replace(/\s/g,'')===q.answer.toString().replace(/\s/g,'');
+      const exp=card.querySelector('.qexplain');
+      exp.innerHTML = (ok?'✅ درست بود! ':'❌ پاسخِ درست: '+q.answer+'. ') + q.explain;
+      exp.classList.add('show');
+      submit.disabled=true; submit.style.opacity=.5;
+      if(ok) onCorrect();
+      onAnswered();
+    };
+  }
+  return card;
+}
+function resultDashHTML(score,total,label){
+  const pct=Math.round(score/total*100);
+  let msg = pct>=80 ? 'عالی بود! تقریباً آماده‌ای بری سراغِ فصلِ بعد 🚀' : pct>=50 ? 'خوب پیش رفتی؛ چند مفهوم هنوز نیاز به مرور دارند — بخشِ «مرورِ سریع» را دوباره ببین.' : 'جای نگرانی نیست! برگرد و درس‌ها را دوباره مرور کن، دفعه‌ی بعد بهتر می‌شود.';
+  return `<div class="resultdash">
+    <div class="bigscore">${fa(score)}/${fa(total)}</div>
+    <div class="msg">${msg}</div>
+    <div class="resultrow">
+      <div class="rbox"><div class="rn" style="color:var(--teal)">${fa(score)}</div><div class="rl">پاسخِ درست</div></div>
+      <div class="rbox"><div class="rn" style="color:var(--red)">${fa(total-score)}</div><div class="rl">پاسخِ غلط</div></div>
+      <div class="rbox"><div class="rn">${fa(pct)}٪</div><div class="rl">درصدِ موفقیت</div></div>
+    </div>
+    <button class="btn small" onclick="nav('chapters')">بازگشت به فصل‌ها</button>
+  </div>`;
+}
+
+/* ---------- TEST ME ---------- */
+function renderTestMe(app){
+  setCrumb([{label:'علومِ نهم', onclick:"nav('home')"},{label:'از من امتحان بگیر'}]);
+  const ready=CHAPTERS.filter(c=>c.status==='ready');
+  app.innerHTML = `<div class="wrap"><div class="setupcard">
+    <h2 class="sectitle">🎯 از من امتحان بگیر</h2>
+    <p class="secsub">فصل و تعدادِ سؤال را انتخاب کن.</p>
+    <div class="selectrow" id="tmChapters">${ready.map(c=>`<button data-id="${c.id}" onclick="tmPick(this)">${c.icon} فصلِ ${fa(c.id)}</button>`).join('')}</div>
+    <div class="selectrow" id="tmCount">${[3,5,8].map(n=>`<button data-n="${n}" onclick="tmPickN(this)">${fa(n)} سؤال</button>`).join('')}</div>
+    <button class="btn" onclick="startTestMe()">شروعِ آزمون →</button>
+  </div><div id="tmResult" style="margin-top:20px;"></div></div>`;
+  window._tm={chId:ready[0].id, n:5};
+  app.querySelector('#tmChapters button').classList.add('active');
+  app.querySelector('#tmCount button[data-n="5"]').classList.add('active');
+}
+function tmPick(btn){ document.querySelectorAll('#tmChapters button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); window._tm.chId=+btn.dataset.id; }
+function tmPickN(btn){ document.querySelectorAll('#tmCount button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); window._tm.n=+btn.dataset.n; }
+function startTestMe(){
+  const ch=getChapter(window._tm.chId);
+  const pool=[...ch.quiz].sort(()=>Math.random()-.5).slice(0,window._tm.n);
+  const fake={id:'testme_'+ch.id, title:ch.title, quiz:pool};
+  const target=document.getElementById('tmResult');
+  target.innerHTML = `<h3 style="margin-bottom:6px;">${ch.icon} ${fa(pool.length)} سؤال از فصلِ «${ch.title}»</h3><p class="secsub">امتیاز: <span id="qsc">۰</span> از ${fa(pool.length)}</p><div id="qwrap"></div><div id="qresultwrap"></div>`;
+  let score=0, answered=0;
+  const qwrap=document.getElementById('qwrap');
+  pool.forEach((q,qi)=> qwrap.appendChild(buildQuestionCard(q, qi, ()=>{ score++; document.getElementById('qsc').textContent=fa(score); }, ()=>{
+    answered++;
+    if(answered===pool.length){ addPoints(10); document.getElementById('qresultwrap').innerHTML = resultDashHTML(score, pool.length, ch.title); }
+  })));
+}
+
+/* ---------- EXAM ALL ---------- */
+function renderExamAll(app){
+  setCrumb([{label:'علومِ نهم', onclick:"nav('home')"},{label:'آزمونِ جامع'}]);
+  const ready=CHAPTERS.filter(c=>c.status==='ready');
+  app.innerHTML = `<div class="wrap"><div class="setupcard">
+    <h2 class="sectitle">🏆 آزمونِ جامعِ علومِ نهم</h2>
+    <p class="secsub">سؤالاتی ترکیبی از فصل‌های آماده‌شده‌ی سایت (در حالِ گسترش تا ۱۵ فصل).</p>
+    <button class="btn" onclick="startExamAll()">شروعِ آزمونِ جامع →</button>
+  </div><div id="eaResult" style="margin-top:20px;"></div></div>`;
+}
+function startExamAll(){
+  const ready=CHAPTERS.filter(c=>c.status==='ready');
+  let pool=[];
+  ready.forEach(c=> pool.push(...c.quiz.map(q=>({...q, _ch:c.title}))));
+  pool = pool.sort(()=>Math.random()-.5).slice(0,15);
+  const target=document.getElementById('eaResult');
+  target.innerHTML = `<h3 style="margin-bottom:6px;">🏆 ${fa(pool.length)} سؤالِ ترکیبی</h3><p class="secsub">امتیاز: <span id="qsc">۰</span> از ${fa(pool.length)}</p><div id="qwrap"></div><div id="qresultwrap"></div>`;
+  let score=0, answered=0;
+  const qwrap=document.getElementById('qwrap');
+  pool.forEach((q,qi)=>{
+    const card = buildQuestionCard(q, qi, ()=>{ score++; document.getElementById('qsc').textContent=fa(score); }, ()=>{
+      answered++;
+      if(answered===pool.length){ addPoints(30); document.getElementById('qresultwrap').innerHTML = resultDashHTML(score, pool.length, 'آزمونِ جامع'); }
+    });
+    const tag=document.createElement('div'); tag.style.cssText='font-size:11px;color:var(--ink-dim);margin-bottom:6px;'; tag.textContent='از: '+q._ch;
+    card.insertBefore(tag, card.firstChild);
+    qwrap.appendChild(card);
+  });
+}
+
+/* ---------- PROGRESS ---------- */
+function renderProgress(app){
+  setCrumb([{label:'علومِ نهم', onclick:"nav('home')"},{label:'پیشرفتِ من'}]);
+  const lv=currentLevel();
+  const totalLessons = CHAPTERS.reduce((s,c)=>s+(c.lessons?c.lessons.length:0),0);
+  const doneLessons = Object.values(STATE.completedLessons).reduce((s,a)=>s+a.length,0);
+  app.innerHTML = `<div class="wrap">
+    <h2 class="sectitle">پیشرفتِ من</h2>
+    <p class="secsub">سطحِ فعلی، امتیاز و پیشرفتِ هر فصل.</p>
+    <div class="levelgrid" style="margin-bottom:36px;">
+      ${LEVELS.map(l=>`<div class="levelcard ${l.name===lv.name?'current':''}"><div class="lv-emoji">${l.emoji}</div><div class="lv-name">${l.name}</div><div class="lv-pt">${fa(l.min)}+ امتیاز</div></div>`).join('')}
+    </div>
+    <div class="statsrow" style="margin-bottom:36px;">
+      <div class="statbox"><div class="n">${fa(STATE.points)}</div><div class="l">مجموعِ امتیاز</div></div>
+      <div class="statbox"><div class="n">${fa(doneLessons)}/${fa(totalLessons)}</div><div class="l">درسِ تمام‌شده</div></div>
+      <div class="statbox"><div class="n">${fa(Object.keys(STATE.quizScores).length)}</div><div class="l">آزمونِ داده‌شده</div></div>
+    </div>
+    <h3 style="margin-bottom:14px;">پیشرفتِ هر فصل</h3>
+    <div class="chgrid">${CHAPTERS.filter(c=>c.status==='ready').map(chapterCardHTML).join('')}</div>
+  </div>`;
+}
+
+/* ---------- SEARCH ---------- */
+function buildSearchIndex(){
+  const idx=[];
+  CHAPTERS.forEach(c=>{
+    if(c.status!=='ready') return;
+    idx.push({label:c.title, sub:'عنوانِ فصل', go:()=>nav('chapter',{id:c.id})});
+    c.lessons.forEach((l,i)=> idx.push({label:l.title, sub:'فصلِ '+fa(c.id)+' · درس', go:()=>nav('chapter',{id:c.id,tab:'lessons',lessonIdx:i})}));
+  });
+  return idx;
+}
+const SEARCH_INDEX = buildSearchIndex();
+function doSearch(val){
+  const box=document.getElementById('searchResults');
+  const v=val.trim();
+  if(!v){ box.classList.remove('show'); return; }
+  const results = SEARCH_INDEX.filter(it=> it.label.includes(v)).slice(0,8);
+  if(!results.length){ box.innerHTML='<div class="sr-item">چیزی پیدا نشد</div>'; box.classList.add('show'); return; }
+  box.innerHTML = results.map((r,i)=>`<div class="sr-item" onclick="SEARCH_INDEX_CLICK(${SEARCH_INDEX.indexOf(r)})">${r.label}<small>${r.sub}</small></div>`).join('');
+  box.classList.add('show');
+}
+function SEARCH_INDEX_CLICK(i){ SEARCH_INDEX[i].go(); document.getElementById('searchResults').classList.remove('show'); document.getElementById('searchInput').value=''; }
+document.addEventListener('click', e=>{ if(!e.target.closest('#searchBox')) document.getElementById('searchResults').classList.remove('show'); });
+
+/* ---------- INIT ---------- */
+document.documentElement.setAttribute('data-theme', STATE.theme);
+renderLevelChip();
+nav('home');
+</script>
+</body>
+</html>
